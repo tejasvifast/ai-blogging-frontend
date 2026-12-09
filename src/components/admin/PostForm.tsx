@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -301,6 +302,15 @@ export function PostForm({ post }: { post?: Post }) {
                 </option>
               ))}
             </Select>
+            {categories && categories.length === 0 && (
+              <p className="mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+                No categories yet — create one in{" "}
+                <Link href="/admin/categories" className="text-[var(--color-primary)] hover:underline">
+                  Categories &amp; Tags
+                </Link>
+                .
+              </p>
+            )}
             {errs.categoryId && <p className="mt-1.5 text-xs text-red-500">{errs.categoryId.message}</p>}
           </CardContent>
         </Card>

@@ -25,6 +25,10 @@ export const queryKeys = {
     job: (jobId: string) => ["ai", "job", jobId] as const,
     logs: (params?: GenerationLogListParams) => ["ai", "logs", params ?? {}] as const,
   },
+  campaigns: {
+    all: ["campaigns"] as const,
+    byId: (id: string) => ["campaigns", id] as const,
+  },
   scheduler: {
     all: ["scheduler", "cron-jobs"] as const,
     byId: (id: string) => ["scheduler", "cron-jobs", id] as const,

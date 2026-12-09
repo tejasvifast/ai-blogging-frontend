@@ -52,7 +52,7 @@ src/
     api/          # client.ts (axios+Bearer), server.ts (fetch+ISR), + per-domain clients
     query-keys.ts # TanStack query key factory
     utils.ts      # cn()
-  hooks/          # useAuth, usePosts, useCategories, useAi, useScheduler
+  hooks/          # useAuth, usePosts, useCategories, useAi, useScheduler, useCampaigns
   types/          # models.ts, api.ts, auth.ts, next-auth.d.ts, index.ts
 ```
 
@@ -65,7 +65,7 @@ src/
   `serverFetchList`, `serverFetchOrNull` with `revalidate`/`tags` for ISR.
 - Per-domain clients (reuse these — don't re-fetch raw): `posts.ts` (`postsApi`),
   `categories.ts` (`categoriesApi`, `tagsApi`), `ai.ts` (`aiApi`), `scheduler.ts`
-  (`schedulerApi`), `auth.ts` (`authApi`), `newsletter.ts`, `public.server.ts`.
+  (`schedulerApi`), `campaigns.ts` (`campaignsApi`), `auth.ts` (`authApi`), `newsletter.ts`, `public.server.ts`.
 - Errors normalize to `ApiError` (`lib/api/errors.ts`); `fieldErrors(err)` extracts
   Zod field errors for `form.setError`.
 
