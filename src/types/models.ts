@@ -125,3 +125,59 @@ export interface GenerationLog {
   metadata: Record<string, unknown> | null;
   createdAt: ISODateString;
 }
+
+// ─── Topic campaigns ─────────────────────────────────────────────────────
+export type CampaignStatus = "RESEARCHING" | "READY" | "SCHEDULED" | "COMPLETED" | "CANCELLED" | "FAILED";
+export type ResearchMode = "WEB_SEARCH" | "GOOGLE_TRENDS" | "MANUAL";
+export type CampaignItemStatus = "PENDING" | "GENERATING" | "SCHEDULED" | "PUBLISHED" | "FAILED" | "CANCELLED";
+
+export interface CampaignSource {
+  title?: string;
+  url: string;
+}
+
+export interface CampaignItem {
+  id: string;
+  campaignId: string;
+  position: number;
+  title: string;
+  angle: string;
+  whyTrending: string | null;
+  sources: CampaignSource[] | null;
+  slotAt: ISODateString | null;
+  status: CampaignItemStatus;
+  postId: string | null;
+  error: string | null;
+  post?: {
+    id: string;
+    slug: string;
+    status: PostStatus;
+    publishedAt: ISODateString | null;
+    scheduledFor: ISODateString | null;
+  } | null;
+}
+
+export interface TopicCampaign {
+  id: string;
+  seedTopic: string;
+  researchMode: ResearchMode;
+  geo: string;
+  days: number;
+  postsPerDay: number;
+  timeSlots: string[];
+  timezone: string;
+  startDate: string | null;
+  categoryId: string;
+  tagIds: string[];
+  provider: AiProvider | null;
+  contentModel: string | null;
+  status: CampaignStatus;
+  error: string | null;
+  researchMeta: { cost?: number; mode?: ResearchMode } | null;
+  createdAt: ISODateString;
+  updatedAt: ISODateString;
+  /** Present on GET /admin/campaigns/:id. */
+  items?: CampaignItem[];
+  /** Present on the list endpoint. */
+  itemCount?: number;
+}

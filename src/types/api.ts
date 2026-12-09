@@ -2,7 +2,7 @@
  * API envelope + request DTOs — mirror `../ai-blogging-backend/src/utils/apiResponse.ts`
  * and the module validators.
  */
-import type { AiProvider, PostStatus } from "./models";
+import type { AiProvider, PostStatus, ResearchMode } from "./models";
 
 /** Pagination block returned in the sibling `meta` of list responses. */
 export interface PaginationMeta {
@@ -150,6 +150,34 @@ export interface CreateCronJobInput {
 }
 export type UpdateCronJobInput = Partial<CreateCronJobInput>;
 export type MaintenanceTask = "publish-scheduled" | "cleanup-drafts";
+
+// ─── Topic campaigns (campaigns.validator.ts) ────────────────────────────
+export interface CreateCampaignInput {
+  /** Required for WEB_SEARCH / GOOGLE_TRENDS. */
+  seedTopic?: string;
+  researchMode: ResearchMode;
+  /** MANUAL only: your own topics, one post each. */
+  topics?: string[];
+  /** Required for WEB_SEARCH / GOOGLE_TRENDS (MANUAL derives it). */
+  days?: number;
+  postsPerDay?: number;
+  geo?: string;
+  categoryId: string;
+  tagIds?: string[];
+  provider?: AiProvider;
+  contentModel?: string;
+}
+
+export interface ScheduleCampaignInput {
+  timeSlots: string[];
+  timezone: string;
+  startDate?: string;
+}
+
+export interface UpdateCampaignItemInput {
+  title?: string;
+  angle?: string;
+}
 
 // ─── Newsletter ──────────────────────────────────────────────────────────
 export interface NewsletterSubscribeResponse {
