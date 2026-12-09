@@ -41,7 +41,13 @@ export async function serverFetch<T>(
 
   const res = await fetch(url, {
     ...init,
-    headers: { Accept: "application/json", ...(init?.headers ?? {}) },
+    headers: {
+      Accept: "application/json",
+      // Identifies SSR traffic so the backend's per-IP limiter doesn't make
+      // every visitor share the Next server's budget.
+      ...(process.env.REVALIDATE_SECRET ? { "x-internal-key": process.env.REVALIDATE_SECRET } : {}),
+      ...(init?.headers ?? {}),
+    },
     next: revalidate === 0 ? undefined : { revalidate, tags },
     cache: revalidate === 0 ? "no-store" : undefined,
   });
