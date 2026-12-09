@@ -101,3 +101,24 @@ Backend mutations POST `/api/revalidate` (secret-guarded) to invalidate cache ta
 - Google OAuth: the Console client needs redirect `…/api/auth/callback/google` and
   origin for the running host, and `AUTH_GOOGLE_ID` must match the backend's
   `GOOGLE_CLIENT_ID` (backend verifies the id_token audience).
+
+## Project status & history
+Full session log (shared with the backend): `docs/claude-session-history.md`.
+Update it when you finish a significant piece of work.
+
+- New Post has two tabs: **Write manually** (`PostForm`) and **From topic (AI)**
+  (`TopicCampaignWizard` — "My topics" daily list by default, or web-search / Google-Trends research).
+- Post pages show `coverImageCredit` under the cover (Unsplash license).
+- `lib/api/server.ts` sends `x-internal-key` (= `REVALIDATE_SECRET`) so the backend skips its
+  per-IP rate limit for SSR.
+
+## Working rules (learned the hard way)
+- **Repo is public — never commit `.env.local`, keys, or raw Claude transcripts.**
+- Locally run **`npm run dev`**. A stale `npm run start` build once hid weeks of changes — if the
+  UI doesn't match the code, check what's serving port 3000.
+- New remote image hosts must be added to `images.remotePatterns` in `next.config.ts`
+  (otherwise `_next/image` returns 400).
+- Admin pages need a real sign-in; Claude can't enter passwords — ask the user to sign in in
+  the Chrome tab before UI testing.
+- Vercel Hobby forbids commercial use (ads) — consider that when choosing frontend hosting.
+- Default branch is `master`; do feature work on a branch.
