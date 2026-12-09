@@ -60,6 +60,7 @@ export interface Post {
   content: string;
   coverImage: string | null;
   coverImageAlt: string | null;
+  coverImageCredit?: string | null;
   metaTitle: string | null;
   metaDescription: string | null;
   keywords: string[];

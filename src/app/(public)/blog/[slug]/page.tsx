@@ -115,16 +115,23 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                 </div>
               </header>
 
-              <div className="relative mb-10 aspect-video overflow-hidden rounded-2xl">
-                <PostCover
-                  src={post.coverImage}
-                  alt={post.coverImageAlt ?? post.title}
-                  seed={post.title}
-                  priority
-                  sizes="(max-width: 1120px) 100vw, 680px"
-                  className="h-full w-full"
-                />
-              </div>
+              <figure className="mb-10">
+                <div className="relative aspect-video overflow-hidden rounded-2xl">
+                  <PostCover
+                    src={post.coverImage}
+                    alt={post.coverImageAlt ?? post.title}
+                    seed={post.title}
+                    priority
+                    sizes="(max-width: 1120px) 100vw, 680px"
+                    className="h-full w-full"
+                  />
+                </div>
+                {post.coverImage && post.coverImageCredit && (
+                  <figcaption className="mt-2 text-xs text-[var(--color-muted-foreground)]">
+                    {post.coverImageCredit}
+                  </figcaption>
+                )}
+              </figure>
 
               <MarkdownContent content={post.content} />
 
