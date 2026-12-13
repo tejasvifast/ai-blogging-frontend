@@ -32,13 +32,20 @@ function countParagraphs(md: string): number {
  * backend sanitizes it (isomorphic-dompurify) before storage.
  */
 export function MarkdownContent({ content }: { content: string }) {
-  const total = countParagraphs(content);
+  // The page already renders the post title as its only <h1>.
+  const body = content.replace(/^\s*#[ \t]+[^\n]*(?:\n+|$)/, "");
+  const total = countParagraphs(body);
   const adAfter = new Set<number>([2]);
   if (total >= 6) adAfter.add(Math.floor(total / 2));
 
   let pIndex = 0;
 
   const components: Components = {
+    // Any other "# heading" in the body becomes an h2: one h1 per page.
+    h1: (props) => {
+      const { node: _node, ...rest } = props as typeof props & { node?: unknown };
+      return <h2 {...rest} />;
+    },
     pre: (props) => {
       const { node: _node, ...rest } = props as typeof props & { node?: unknown };
       return <CodeBlock {...rest} />;
@@ -50,9 +57,7 @@ export function MarkdownContent({ content }: { content: string }) {
       return (
         <>
           <p {...rest} />
-          {showAd && (
-            <AdSlot slot="in-article" reserveHeight={280} className="not-prose my-8" />
-          )}
+          {showAd && <AdSlot slot="in-article" reserveHeight={280} className="not-prose my-8" />}
         </>
       );
     },
@@ -76,7 +81,7 @@ export function MarkdownContent({ content }: { content: string }) {
         rehypePlugins={[rehypeRaw, rehypeSlug, rehypeHighlight]}
         components={components}
       >
-        {content}
+        {body}
       </Markdown>
     </div>
   );
