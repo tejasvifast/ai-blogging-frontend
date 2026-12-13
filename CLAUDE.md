@@ -120,5 +120,9 @@ Update it when you finish a significant piece of work.
   (otherwise `_next/image` returns 400).
 - Admin pages need a real sign-in; Claude can't enter passwords — ask the user to sign in in
   the Chrome tab before UI testing.
-- Vercel Hobby forbids commercial use (ads) — consider that when choosing frontend hosting.
+- **Production is self-hosted** on the same Oracle VM as the backend (pm2 `web` behind Nginx):
+  https://techsahi.com. We don't use Vercel, because Vercel Hobby forbids commercial use (ads).
+  - Deploy with `../oracle-deploy/server/deploy.sh frontend`. It builds `origin/master`, so merge and push first.
+  - `NEXT_PUBLIC_*` values are baked in at build time.
+  - See **`DEPLOYMENT.md`**.
 - Default branch is `master`; do feature work on a branch.
