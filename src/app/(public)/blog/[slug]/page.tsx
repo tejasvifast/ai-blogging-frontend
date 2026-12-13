@@ -26,11 +26,7 @@ export const revalidate = 3600;
 
 type Params = { slug: string };
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<Params>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const post = await publicApi.getPost(slug).catch(() => null);
   if (!post) return { title: "Post not found", robots: { index: false } };
@@ -90,7 +86,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                 <Link href={`/category/${post.category.slug}`}>
                   <Badge>{post.category.name}</Badge>
                 </Link>
-                <h1 className="mt-4 font-serif text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+                <h1 className="mt-4 font-reading text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
                   {post.title}
                 </h1>
                 {post.excerpt && (

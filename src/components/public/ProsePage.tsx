@@ -16,10 +16,8 @@ export function ProsePage({
     <Container className="py-12 sm:py-16">
       <div className="mx-auto max-w-[720px]">
         <header className="mb-10">
-          <h1 className="font-serif text-4xl font-bold sm:text-5xl">{title}</h1>
-          {intro && (
-            <p className="mt-4 text-lg text-[var(--color-muted-foreground)]">{intro}</p>
-          )}
+          <h1 className="font-reading text-4xl font-bold sm:text-5xl">{title}</h1>
+          {intro && <p className="mt-4 text-lg text-[var(--color-muted-foreground)]">{intro}</p>}
           {updated && (
             <p className="mt-3 text-sm text-[var(--color-muted-foreground)]">
               Last updated: {updated}

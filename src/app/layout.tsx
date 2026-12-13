@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import { Inter, JetBrains_Mono, Playfair_Display, Source_Serif_4 } from "next/font/google";
 import Script from "next/script";
 import { Providers } from "@/components/shared/Providers";
 import { ADSENSE_CLIENT, GA_ID, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
@@ -13,6 +13,14 @@ const inter = Inter({
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
+  display: "swap",
+});
+// Reading font for article and static-page text (variable: weight + optical size).
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-source-serif",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
 });
 const jetbrains = JetBrains_Mono({
@@ -39,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${playfair.variable} ${jetbrains.variable}`}
+      className={`${inter.variable} ${playfair.variable} ${sourceSerif.variable} ${jetbrains.variable}`}
     >
       <body>
         <Providers>{children}</Providers>

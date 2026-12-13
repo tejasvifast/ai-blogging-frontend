@@ -8,13 +8,15 @@
 /*
   Design tokens — editorial aesthetic (Medium × Vercel blog).
   Fonts are wired via next/font in app/layout.tsx and exposed as CSS variables:
-    --font-serif  → Playfair Display (headings)
-    --font-sans   → Inter (body)
+    --font-serif   → Playfair Display (site headings, cards)
+    --font-reading → Source Serif 4 (article + static-page text and headings)
+    --font-sans    → Inter (UI)
     --font-mono   → JetBrains Mono (code)
 */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-reading: var(--font-source-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 
   --color-background: var(--background);
@@ -76,7 +78,10 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-serif);
     letter-spacing: -0.02em;
   }
@@ -98,19 +103,27 @@
   --tw-prose-quotes: var(--color-muted-foreground);
   --tw-prose-quote-borders: var(--color-primary);
   --tw-prose-code: var(--color-foreground);
+  font-family: var(--font-reading);
   font-size: 1.125rem;
-  line-height: 1.8;
+  line-height: 1.7;
 }
 
 .article-body :is(h2, h3, h4) {
-  font-family: var(--font-serif);
+  font-family: var(--font-reading);
+  letter-spacing: -0.01em;
   scroll-margin-top: 6rem; /* offset sticky header for anchor jumps */
+}
+.article-body h2 {
+  font-weight: 700;
+}
+.article-body :is(h3, h4) {
+  font-weight: 600;
 }
 
 /* Drop cap on the first paragraph */
 .article-body > p:first-of-type::first-letter {
   float: left;
-  font-family: var(--font-serif);
+  font-family: var(--font-reading);
   font-size: 3.5rem;
   line-height: 0.8;
   font-weight: 700;
@@ -197,8 +210,12 @@
   --tw-prose-quotes: var(--color-muted-foreground);
   --tw-prose-quote-borders: var(--color-border);
   --tw-prose-hr: var(--color-border);
+  font-family: var(--font-reading);
+  line-height: 1.7;
 }
 .doc-prose :is(h2, h3) {
-  font-family: var(--font-serif);
+  font-family: var(--font-reading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   scroll-margin-top: 6rem;
 }
