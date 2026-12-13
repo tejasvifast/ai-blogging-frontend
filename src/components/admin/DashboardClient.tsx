@@ -1,14 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  FileText,
-  Eye,
-  Sparkles,
-  DollarSign,
-  Plus,
-  ArrowRight,
-} from "lucide-react";
+import { FileText, Eye, Sparkles, DollarSign, Plus, ArrowRight, Users } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -16,6 +9,7 @@ import { StatusBadge } from "./StatusBadge";
 import { AdminPageHeader } from "./AdminPageHeader";
 import { useAdminPosts } from "@/hooks/usePosts";
 import { useGenerationLogs } from "@/hooks/useAi";
+import { useGaOverview } from "@/hooks/useAnalytics";
 
 function StatCard({
   label,
@@ -53,6 +47,8 @@ export function DashboardClient() {
   const published = useAdminPosts({ page: 1, limit: 1, status: "PUBLISHED" });
   const drafts = useAdminPosts({ page: 1, limit: 1, status: "DRAFT" });
   const scheduled = useAdminPosts({ page: 1, limit: 1, status: "SCHEDULED" });
+  const ga = useGaOverview("7d");
+  const visitors7d = ga.data?.configured ? ga.data.totals.activeUsers.toLocaleString() : "—";
   const logs = useGenerationLogs({ page: 1, limit: 100 });
 
   const posts = all.data?.items ?? [];
@@ -94,7 +90,12 @@ export function DashboardClient() {
           icon={FileText}
           loading={published.isLoading}
         />
-        <StatCard label="Total views" value={totalViews.toLocaleString()} icon={Eye} loading={all.isLoading} />
+        <StatCard
+          label="Total views"
+          value={totalViews.toLocaleString()}
+          icon={Eye}
+          loading={all.isLoading}
+        />
         <StatCard
           label="AI cost (month)"
           value={`$${monthCost.toFixed(2)}`}
@@ -103,8 +104,19 @@ export function DashboardClient() {
         />
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard label="Drafts" value={drafts.data?.meta?.total ?? 0} icon={FileText} loading={drafts.isLoading} />
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard
+          label="Visitors (7 days)"
+          value={visitors7d}
+          icon={Users}
+          loading={ga.isLoading}
+        />
+        <StatCard
+          label="Drafts"
+          value={drafts.data?.meta?.total ?? 0}
+          icon={FileText}
+          loading={drafts.isLoading}
+        />
         <StatCard
           label="Scheduled"
           value={scheduled.data?.meta?.total ?? 0}
@@ -162,7 +174,9 @@ export function DashboardClient() {
             {logs.isLoading ? (
               Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-10 w-full" />)
             ) : recentLogs.length === 0 ? (
-              <p className="py-4 text-sm text-[var(--color-muted-foreground)]">No generations yet.</p>
+              <p className="py-4 text-sm text-[var(--color-muted-foreground)]">
+                No generations yet.
+              </p>
             ) : (
               recentLogs.map((l) => (
                 <div

@@ -1,5 +1,6 @@
 import type {
   AdminPostListParams,
+  GaRange,
   GenerationLogListParams,
   PostListParams,
 } from "@/types";
@@ -32,6 +33,9 @@ export const queryKeys = {
   scheduler: {
     all: ["scheduler", "cron-jobs"] as const,
     byId: (id: string) => ["scheduler", "cron-jobs", id] as const,
+  },
+  analytics: {
+    ga: (range: GaRange) => ["analytics", "ga", range] as const,
   },
   auth: {
     me: ["auth", "me"] as const,

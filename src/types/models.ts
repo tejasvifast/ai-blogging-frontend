@@ -128,9 +128,11 @@ export interface GenerationLog {
 }
 
 // ─── Topic campaigns ─────────────────────────────────────────────────────
-export type CampaignStatus = "RESEARCHING" | "READY" | "SCHEDULED" | "COMPLETED" | "CANCELLED" | "FAILED";
+export type CampaignStatus =
+  "RESEARCHING" | "READY" | "SCHEDULED" | "COMPLETED" | "CANCELLED" | "FAILED";
 export type ResearchMode = "WEB_SEARCH" | "GOOGLE_TRENDS" | "MANUAL";
-export type CampaignItemStatus = "PENDING" | "GENERATING" | "SCHEDULED" | "PUBLISHED" | "FAILED" | "CANCELLED";
+export type CampaignItemStatus =
+  "PENDING" | "GENERATING" | "SCHEDULED" | "PUBLISHED" | "FAILED" | "CANCELLED";
 
 export interface CampaignSource {
   title?: string;
@@ -182,3 +184,30 @@ export interface TopicCampaign {
   /** Present on the list endpoint. */
   itemCount?: number;
 }
+
+/* ── Google Analytics (admin) ─────────────────────────────── */
+
+export type GaRange = "7d" | "28d" | "90d";
+
+/** GET /admin/analytics/ga — website traffic from GA4 (public pages only). */
+export interface GaOverviewData {
+  configured: true;
+  range: GaRange;
+  generatedAt: ISODateString;
+  realtimeActiveUsers: number;
+  totals: {
+    activeUsers: number;
+    newUsers: number;
+    sessions: number;
+    pageViews: number;
+    avgEngagementSeconds: number;
+  };
+  daily: Array<{ date: string; activeUsers: number; pageViews: number }>;
+  topPages: Array<{ path: string; title: string; pageViews: number; activeUsers: number }>;
+  sources: Array<{ channel: string; sessions: number }>;
+  countries: Array<{ country: string; activeUsers: number }>;
+  devices: Array<{ device: string; activeUsers: number }>;
+}
+
+/** `configured: false` until GA4 credentials are set on the backend. */
+export type GaOverview = GaOverviewData | { configured: false; range: GaRange };

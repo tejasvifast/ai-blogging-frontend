@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Playfair_Display, Source_Serif_4 } from "next/font/google";
 import Script from "next/script";
+import { GoogleAnalytics } from "@/components/shared/GoogleAnalytics";
 import { Providers } from "@/components/shared/Providers";
 import { ADSENSE_CLIENT, GA_ID, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
 import "@/styles/globals.css";
@@ -61,18 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
           />
         )}
-        {GA_ID && (
-          <>
-            <Script
-              id="ga4-src"
-              strategy="afterInteractive"
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
-            </Script>
-          </>
-        )}
+        {GA_ID && <GoogleAnalytics id={GA_ID} />}
       </body>
     </html>
   );
