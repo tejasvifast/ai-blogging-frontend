@@ -46,7 +46,8 @@ type CronForm = {
   description?: string;
   cronExpression: string;
   enabled: boolean;
-  topic: string;
+  /** One topic per line; runs rotate through them in order. */
+  topics: string;
   categoryId: string;
   provider: AiProvider;
   autoPublish: boolean;
@@ -71,7 +72,7 @@ export function SchedulerClient() {
       description: "",
       cronExpression: "0 9 * * *",
       enabled: true,
-      topic: "",
+      topics: "",
       categoryId: "",
       provider: "anthropic",
       autoPublish: true,
@@ -87,7 +88,7 @@ export function SchedulerClient() {
       description: "",
       cronExpression: "0 9 * * *",
       enabled: true,
-      topic: "",
+      topics: "",
       categoryId: "",
       provider: "anthropic",
       autoPublish: true,
@@ -101,7 +102,7 @@ export function SchedulerClient() {
       description: job.description ?? "",
       cronExpression: job.cronExpression,
       enabled: job.enabled,
-      topic: job.config?.topic ?? job.config?.topics?.[0] ?? "",
+      topics: (job.config?.topics ?? (job.config?.topic ? [job.config.topic] : [])).join("\n"),
       categoryId: job.config?.categoryId ?? "",
       provider: job.config?.provider ?? "anthropic",
       autoPublish: job.config?.autoPublish ?? true,
@@ -110,13 +111,17 @@ export function SchedulerClient() {
   }
 
   const onSubmit = form.handleSubmit(async (values) => {
+    const topics = values.topics
+      .split("\n")
+      .map((t) => t.trim())
+      .filter(Boolean);
     const input = {
       name: values.name,
       cronExpression: values.cronExpression,
       enabled: values.enabled,
       ...(values.description ? { description: values.description } : {}),
       config: {
-        topic: values.topic,
+        ...(topics.length > 1 ? { topics } : { topic: topics[0] ?? "" }),
         categoryId: values.categoryId,
         provider: values.provider,
         autoPublish: values.autoPublish,
@@ -210,7 +215,9 @@ export function SchedulerClient() {
       <Card>
         {isLoading ? (
           <div className="space-y-3 p-4">
-            {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-12 w-full" />)}
+            {Array.from({ length: 3 }).map((_, i) => (
+              <Skeleton key={i} className="h-12 w-full" />
+            ))}
           </div>
         ) : !data || data.length === 0 ? (
           <p className="p-12 text-center text-[var(--color-muted-foreground)]">
@@ -238,7 +245,8 @@ export function SchedulerClient() {
                     </div>
                   </TableCell>
                   <TableCell className="hidden font-mono text-xs sm:table-cell">
-                    {job.cronExpression}
+                    {job.cronExpression}{" "}
+                    <span className="text-[var(--color-muted-foreground)]">IST</span>
                   </TableCell>
                   <TableCell>
                     <Switch checked={job.enabled} onCheckedChange={() => toggleEnabled(job)} />
@@ -272,7 +280,12 @@ export function SchedulerClient() {
                       >
                         <Play className="size-4" />
                       </Button>
-                      <Button variant="ghost" size="icon" title="Edit" onClick={() => openEdit(job)}>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        title="Edit"
+                        onClick={() => openEdit(job)}
+                      >
                         <Pencil className="size-4" />
                       </Button>
                       <Button
@@ -309,14 +322,28 @@ export function SchedulerClient() {
             </div>
             <div className="space-y-1.5">
               <Label>Cron expression</Label>
-              <Input placeholder="0 9 * * *" className="font-mono" {...form.register("cronExpression", { required: true })} />
+              <Input
+                placeholder="0 9 * * *"
+                className="font-mono"
+                {...form.register("cronExpression", { required: true })}
+              />
               <p className="text-xs text-[var(--color-muted-foreground)]">
-                e.g. <code>0 9 * * *</code> = every day at 09:00.
+                India time (IST). e.g. <code>0 9 * * *</code> = every day at 09:00,{" "}
+                <code>0 9 * * 1</code> = Mondays at 09:00.
               </p>
             </div>
             <div className="space-y-1.5">
-              <Label>Topic</Label>
-              <Input placeholder="Weekly AI news roundup" {...form.register("topic", { required: true })} />
+              <Label>Topics (one per line)</Label>
+              <Textarea
+                rows={4}
+                placeholder={
+                  "Best phones under ₹20,000\nBest laptops for students\nTop AI tools this week"
+                }
+                {...form.register("topics", { validate: (v) => v.trim().length > 0 })}
+              />
+              <p className="text-xs text-[var(--color-muted-foreground)]">
+                Each run writes about the next topic in order, then starts again from the top.
+              </p>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
@@ -344,7 +371,10 @@ export function SchedulerClient() {
             </div>
             <div className="flex items-center justify-between">
               <Label>Auto-publish generated posts</Label>
-              <Switch checked={autoPublish} onCheckedChange={(v) => form.setValue("autoPublish", v)} />
+              <Switch
+                checked={autoPublish}
+                onCheckedChange={(v) => form.setValue("autoPublish", v)}
+              />
             </div>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
