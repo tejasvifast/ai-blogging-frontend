@@ -52,26 +52,22 @@ export function AdSlot({
     return () => observer.disconnect();
   }, [lazyLoad, inView]);
 
-  // Request the ad once visible + script present.
+  // Request the ad once visible. Pushing onto the queue works even before the
+  // AdSense script has loaded; the script drains it on startup.
   useEffect(() => {
     if (!inView || pushed || !ADSENSE_CLIENT) return;
-    if (typeof window !== "undefined" && Array.isArray(window.adsbygoogle)) {
-      try {
-        window.adsbygoogle.push({});
-        setPushed(true);
-      } catch {
-        /* adsbygoogle not ready yet */
-      }
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+      setPushed(true);
+    } catch {
+      /* AdSense throws if this slot was already filled */
     }
   }, [inView, pushed]);
 
   return (
     <div
       ref={containerRef}
-      className={cn(
-        "mx-auto flex w-full items-center justify-center overflow-hidden",
-        className,
-      )}
+      className={cn("mx-auto flex w-full items-center justify-center overflow-hidden", className)}
       style={{ minHeight: reserveHeight }}
       aria-hidden
     >

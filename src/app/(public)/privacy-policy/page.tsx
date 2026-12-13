@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProsePage } from "@/components/public/ProsePage";
-import { TemplateNotice } from "@/components/public/TemplateNotice";
 import { buildPageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/constants";
 
@@ -14,8 +13,6 @@ export const metadata: Metadata = buildPageMetadata({
 export default function PrivacyPolicyPage() {
   return (
     <ProsePage title="Privacy Policy" updated="July 23, 2026">
-      <TemplateNotice />
-
       <p>
         This Privacy Policy explains how {SITE_NAME} (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or
         &ldquo;our&rdquo;) collects, uses, and safeguards information when you visit{" "}
@@ -26,8 +23,8 @@ export default function PrivacyPolicyPage() {
       <h2>Information we collect</h2>
       <ul>
         <li>
-          <strong>Log &amp; usage data:</strong> your browser type, device, referring pages, and
-          the pages you visit, collected automatically by our servers and analytics tools.
+          <strong>Log &amp; usage data:</strong> your browser type, device, referring pages, and the
+          pages you visit, collected automatically by our servers and analytics tools.
         </li>
         <li>
           <strong>Information you provide:</strong> your email address if you subscribe to our
@@ -40,16 +37,16 @@ export default function PrivacyPolicyPage() {
 
       <h2>Cookies and web beacons</h2>
       <p>
-        We use cookies to remember your preferences (such as light/dark theme) and to understand
-        how the Site is used. You can disable cookies in your browser settings, though some
-        features may not function as intended.
+        We use cookies to remember your preferences (such as light/dark theme) and to understand how
+        the Site is used. You can disable cookies in your browser settings, though some features may
+        not function as intended.
       </p>
 
       <h2>Google AdSense &amp; advertising</h2>
       <p>
         We use third-party advertising, including Google AdSense, to serve ads when you visit the
-        Site. These partners may use cookies and web beacons to serve ads based on your prior
-        visits to this and other websites.
+        Site. These partners may use cookies and web beacons to serve ads based on your prior visits
+        to this and other websites.
       </p>
       <ul>
         <li>
@@ -68,8 +65,8 @@ export default function PrivacyPolicyPage() {
           .
         </li>
         <li>
-          Third-party ad networks operate under their own privacy policies; we do not control
-          their cookies or technologies.
+          Third-party ad networks operate under their own privacy policies; we do not control their
+          cookies or technologies.
         </li>
       </ul>
 
@@ -82,23 +79,23 @@ export default function PrivacyPolicyPage() {
       <h2>Your rights (GDPR &amp; CCPA)</h2>
       <p>
         Depending on where you live, you may have the right to access, correct, or delete your
-        personal data, and to object to or restrict certain processing. Residents of the EEA/UK
-        are asked for consent before non-essential cookies (including advertising cookies) are
-        set. To exercise any of these rights, contact us at{" "}
+        personal data, and to object to or restrict certain processing. Residents of the EEA/UK are
+        asked for consent before non-essential cookies (including advertising cookies) are set. To
+        exercise any of these rights, contact us at{" "}
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
 
       <h2>Children&rsquo;s privacy</h2>
       <p>
         The Site is not directed to children under 13, and we do not knowingly collect personal
-        information from them. If you believe a child has provided us information, please contact
-        us and we will delete it.
+        information from them. If you believe a child has provided us information, please contact us
+        and we will delete it.
       </p>
 
       <h2>Third-party links</h2>
       <p>
-        Our articles may link to external sites. We are not responsible for the privacy practices
-        or content of those sites.
+        Our articles may link to external sites. We are not responsible for the privacy practices or
+        content of those sites.
       </p>
 
       <h2>Changes to this policy</h2>

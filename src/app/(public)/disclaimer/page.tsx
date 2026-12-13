@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProsePage } from "@/components/public/ProsePage";
-import { TemplateNotice } from "@/components/public/TemplateNotice";
 import { buildPageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/constants";
 
@@ -14,8 +13,6 @@ export const metadata: Metadata = buildPageMetadata({
 export default function DisclaimerPage() {
   return (
     <ProsePage title="Disclaimer" updated="July 23, 2026">
-      <TemplateNotice />
-
       <p>
         The information provided by {SITE_NAME} (the &ldquo;Site&rdquo;) is for general
         informational purposes only. All information is provided in good faith; however, we make no
@@ -32,8 +29,8 @@ export default function DisclaimerPage() {
 
       <h2>No professional advice</h2>
       <p>
-        The Site does not provide professional advice (legal, financial, medical, or otherwise).
-        Any reliance you place on our content is strictly at your own risk. Consult a qualified
+        The Site does not provide professional advice (legal, financial, medical, or otherwise). Any
+        reliance you place on our content is strictly at your own risk. Consult a qualified
         professional before acting on anything you read here.
       </p>
 

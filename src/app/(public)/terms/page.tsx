@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProsePage } from "@/components/public/ProsePage";
-import { TemplateNotice } from "@/components/public/TemplateNotice";
 import { buildPageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/constants";
 
@@ -14,8 +13,6 @@ export const metadata: Metadata = buildPageMetadata({
 export default function TermsPage() {
   return (
     <ProsePage title="Terms of Service" updated="July 23, 2026">
-      <TemplateNotice />
-
       <p>
         These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of {SITE_NAME}{" "}
         (the &ldquo;Site&rdquo;). By using the Site, you agree to these Terms. If you do not agree,
@@ -68,8 +65,7 @@ export default function TermsPage() {
 
       <h2>Contact</h2>
       <p>
-        Questions about these Terms? Email{" "}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        Questions about these Terms? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
     </ProsePage>
   );
