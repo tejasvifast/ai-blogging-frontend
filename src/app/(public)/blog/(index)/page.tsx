@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Search } from "lucide-react";
 import { Container } from "@/components/public/Container";
 import { FilterBar } from "@/components/public/FilterBar";
 import { PostGrid } from "@/components/public/PostGrid";
 import { Pagination } from "@/components/public/Pagination";
 import { publicApi } from "@/lib/api/public.server";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, pagedPath, parsePage } from "@/lib/seo";
 import { DEFAULT_PAGE_SIZE } from "@/lib/constants";
 import type { Category, Post, PostSort } from "@/types";
 
 export const revalidate = 3600;
-
-export const metadata: Metadata = buildPageMetadata({
-  title: "Blog",
-  description: "Browse all articles, filter by category, and search the archive.",
-  path: "/blog",
-});
 
 type SearchParams = {
   page?: string;
@@ -23,6 +18,23 @@ type SearchParams = {
   category?: string;
   search?: string;
 };
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const page = parsePage(sp.page);
+  // Sorted/filtered/search views duplicate the archive: keep them out of the index.
+  const filtered = Boolean(sp.sort || sp.category || sp.search);
+  return buildPageMetadata({
+    title: page > 1 ? `Blog — page ${page}` : "Blog",
+    description: "Browse all articles, filter by category, and search the archive.",
+    path: filtered ? "/blog" : pagedPath("/blog", page),
+    noIndexFollow: filtered,
+  });
+}
 
 function parseSort(value?: string): PostSort {
   return value === "oldest" || value === "popular" ? value : "newest";
@@ -34,7 +46,7 @@ export default async function BlogPage({
   searchParams: Promise<SearchParams>;
 }) {
   const sp = await searchParams;
-  const page = Math.max(1, Number(sp.page) || 1);
+  const page = parsePage(sp.page);
   const sort = parseSort(sp.sort);
   const category = sp.category;
   const search = sp.search?.trim() || undefined;
@@ -47,6 +59,7 @@ export default async function BlogPage({
   ]);
 
   const totalPages = listing.meta?.totalPages ?? 1;
+  if (page > 1 && listing.meta && page > totalPages) notFound();
 
   return (
     <Container className="py-10 sm:py-14">

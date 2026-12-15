@@ -7,7 +7,7 @@ import { Pagination } from "@/components/public/Pagination";
 import { SortSelect } from "@/components/public/SortSelect";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { publicApi } from "@/lib/api/public.server";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, pagedPath, parsePage } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { DEFAULT_PAGE_SIZE } from "@/lib/constants";
 import type { Post, PostSort } from "@/types";
@@ -21,18 +21,27 @@ function parseSort(v?: string): PostSort {
   return v === "oldest" || v === "popular" ? v : "newest";
 }
 
+/** Tags with fewer posts than this are thin pages: crawlable, but not indexed. */
+const MIN_INDEXABLE_TAG_POSTS = 3;
+
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<Params>;
+  searchParams: Promise<SP>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const sp = await searchParams;
+  const page = parsePage(sp.page);
   const tag = await publicApi.getTag(slug).catch(() => null);
   const name = tag?.name ?? slug;
+  const thin = (tag?._count?.posts ?? 0) < MIN_INDEXABLE_TAG_POSTS;
   return buildPageMetadata({
-    title: `#${name}`,
+    title: page > 1 ? `#${name} — page ${page}` : `#${name}`,
     description: `Articles tagged “${name}”.`,
-    path: `/tag/${slug}`,
+    path: sp.sort ? `/tag/${slug}` : pagedPath(`/tag/${slug}`, page),
+    noIndexFollow: thin || Boolean(sp.sort),
   });
 }
 
@@ -49,12 +58,13 @@ export default async function TagPage({
   const tag = await publicApi.getTag(slug).catch(() => null);
   if (!tag) notFound();
 
-  const page = Math.max(1, Number(pageParam) || 1);
+  const page = parsePage(pageParam);
   const sort = parseSort(sortParam);
 
   const listing = await publicApi
     .listPosts({ tag: slug, page, limit: DEFAULT_PAGE_SIZE, sort })
     .catch(() => ({ items: [] as Post[], meta: undefined }));
+  if (page > 1 && listing.meta && page > listing.meta.totalPages) notFound();
 
   const crumbs = [
     { name: "Home", href: "/" },

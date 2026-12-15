@@ -21,6 +21,16 @@ export function ogImageUrl(title: string, extra?: { category?: string }): string
   return absoluteUrl(`/api/og?${params.toString()}`);
 }
 
+/** Canonical path for a paginated listing: page 1 is the bare path, others keep `?page=N`. */
+export function pagedPath(path: string, page: number): string {
+  return page > 1 ? `${path}?page=${page}` : path;
+}
+
+/** Page number from a `?page=` search param (invalid → 1). */
+export function parsePage(value?: string): number {
+  return Math.max(1, Math.floor(Number(value)) || 1);
+}
+
 /** Build Next Metadata for a single post. */
 export function buildPostMetadata(post: Post): Metadata {
   const url = absoluteUrl(`/blog/${post.slug}`);
@@ -63,13 +73,19 @@ export function buildPageMetadata(opts: {
   description?: string;
   path: string;
   noIndex?: boolean;
+  /** Thin or filtered listings: keep out of the index but let crawlers follow links. */
+  noIndexFollow?: boolean;
 }): Metadata {
   const url = absoluteUrl(opts.path);
   return {
     title: opts.title,
     description: opts.description,
     alternates: { canonical: url, types: RSS_ALTERNATE },
-    robots: opts.noIndex ? { index: false, follow: false } : undefined,
+    robots: opts.noIndex
+      ? { index: false, follow: false }
+      : opts.noIndexFollow
+        ? { index: false, follow: true }
+        : undefined,
     openGraph: {
       title: opts.title,
       description: opts.description,

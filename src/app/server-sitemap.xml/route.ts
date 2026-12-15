@@ -1,4 +1,4 @@
-import { API_INTERNAL_URL, CACHE_TAGS, ISR_REVALIDATE } from "@/lib/constants";
+import { API_INTERNAL_URL, CACHE_TAGS } from "@/lib/constants";
 
 /**
  * Dynamic sitemap for posts, categories and tags. The backend builds it from the
@@ -9,7 +9,8 @@ import { API_INTERNAL_URL, CACHE_TAGS, ISR_REVALIDATE } from "@/lib/constants";
 export async function GET() {
   const res = await fetch(`${API_INTERNAL_URL}/sitemap.xml`, {
     headers: { "x-internal-key": process.env.REVALIDATE_SECRET ?? "" },
-    next: { revalidate: ISR_REVALIDATE, tags: [CACHE_TAGS.posts] },
+    // 5 min, so new posts reach search engines quickly.
+    next: { revalidate: 300, tags: [CACHE_TAGS.posts] },
   });
 
   if (!res.ok) {

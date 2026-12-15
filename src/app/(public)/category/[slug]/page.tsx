@@ -7,7 +7,7 @@ import { Pagination } from "@/components/public/Pagination";
 import { SortSelect } from "@/components/public/SortSelect";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { publicApi } from "@/lib/api/public.server";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, pagedPath, parsePage } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { DEFAULT_PAGE_SIZE } from "@/lib/constants";
 import type { Post, PostSort } from "@/types";
@@ -23,16 +23,23 @@ function parseSort(v?: string): PostSort {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<Params>;
+  searchParams: Promise<SP>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const sp = await searchParams;
+  const page = parsePage(sp.page);
   const category = await publicApi.getCategory(slug).catch(() => null);
   if (!category) return { title: "Category not found", robots: { index: false } };
+  const empty = (category._count?.posts ?? 0) === 0;
   return buildPageMetadata({
-    title: category.name,
+    title: page > 1 ? `${category.name} — page ${page}` : category.name,
     description: category.description ?? `Articles in ${category.name}.`,
-    path: `/category/${category.slug}`,
+    path: sp.sort ? `/category/${category.slug}` : pagedPath(`/category/${category.slug}`, page),
+    // Empty categories and re-sorted views add nothing for search.
+    noIndexFollow: empty || Boolean(sp.sort),
   });
 }
 
@@ -49,12 +56,13 @@ export default async function CategoryPage({
   const category = await publicApi.getCategory(slug).catch(() => null);
   if (!category) notFound();
 
-  const page = Math.max(1, Number(pageParam) || 1);
+  const page = parsePage(pageParam);
   const sort = parseSort(sortParam);
 
   const listing = await publicApi
     .listPosts({ category: slug, page, limit: DEFAULT_PAGE_SIZE, sort })
     .catch(() => ({ items: [] as Post[], meta: undefined }));
+  if (page > 1 && listing.meta && page > listing.meta.totalPages) notFound();
 
   const crumbs = [
     { name: "Home", href: "/" },
