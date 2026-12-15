@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { PostCover } from "./PostCover";
+import { Views } from "./ViewCount";
 import { formatDate, initials, postDate, readingTimeLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Post } from "@/types";
@@ -37,12 +38,15 @@ export function PostCard({
       </Link>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="mb-3">
+        <div className="mb-3 flex items-center justify-between gap-3">
           <Link href={`/category/${post.category.slug}`}>
             <Badge variant="secondary" className="hover:bg-[var(--color-primary)]/10">
               {post.category.name}
             </Badge>
           </Link>
+          <span className="text-sm text-[var(--color-muted-foreground)]">
+            <Views views={post.views} />
+          </span>
         </div>
 
         <h3 className="font-serif text-xl font-bold leading-snug tracking-tight">

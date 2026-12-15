@@ -1,0 +1,42 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Eye } from "lucide-react";
+import { postsApi } from "@/lib/api/posts";
+import { formatViews } from "@/lib/format";
+
+/** Eye icon + compact view count. Server-safe; used on cards and the hero. */
+export function Views({ views }: { views: number }) {
+  return (
+    <span className="inline-flex items-center gap-1" aria-label={`${views} views`}>
+      <Eye className="h-4 w-4" aria-hidden />
+      {formatViews(views)}
+    </span>
+  );
+}
+
+/**
+ * Article-page view count. Pings the backend once per browser session to count
+ * this reader (the page itself is ISR-cached, so the server can't count), then
+ * shows the live total.
+ */
+export function ViewCount({ slug, initial }: { slug: string; initial: number }) {
+  const [views, setViews] = useState(initial);
+
+  useEffect(() => {
+    if (navigator.webdriver) return;
+    const key = `viewed:${slug}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {
+      // Storage blocked (private mode) — the backend still dedupes per IP.
+    }
+    postsApi
+      .recordView(slug)
+      .then((r) => setViews(r.views))
+      .catch(() => {});
+  }, [slug]);
+
+  return <Views views={views} />;
+}

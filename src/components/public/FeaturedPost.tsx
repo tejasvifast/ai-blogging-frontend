@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { PostCover } from "./PostCover";
+import { Views } from "./ViewCount";
 import { formatDate, postDate, readingTimeLabel } from "@/lib/format";
 import type { Post } from "@/types";
 
@@ -39,6 +40,8 @@ export function FeaturedPost({ post }: { post: Post }) {
             <time dateTime={postDate(post)}>{formatDate(postDate(post))}</time>
             <span aria-hidden>·</span>
             <span>{readingTimeLabel(post)}</span>
+            <span aria-hidden>·</span>
+            <Views views={post.views} />
           </div>
         </div>
       </div>

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Eye } from "lucide-react";
 import { Container } from "@/components/public/Container";
 import { PostCover } from "@/components/public/PostCover";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +11,7 @@ import { SocialShare } from "@/components/public/SocialShare";
 import { MarkdownContent } from "@/components/public/MarkdownContent";
 import { AuthorBio } from "@/components/public/AuthorBio";
 import { RelatedPosts } from "@/components/public/RelatedPosts";
+import { ViewCount } from "@/components/public/ViewCount";
 import { NewsletterCTA } from "@/components/public/NewsletterCTA";
 import { AdSlot } from "@/components/shared/AdSlot";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -19,7 +19,7 @@ import { publicApi } from "@/lib/api/public.server";
 import { extractToc } from "@/lib/toc";
 import { buildPostMetadata, absoluteUrl } from "@/lib/seo";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
-import { formatDate, formatViews, initials, postDate, readingTimeLabel } from "@/lib/format";
+import { formatDate, initials, postDate, readingTimeLabel } from "@/lib/format";
 import type { Post } from "@/types";
 
 export const revalidate = 3600;
@@ -104,10 +104,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                   <span aria-hidden>·</span>
                   <span>{readingTimeLabel(post)}</span>
                   <span aria-hidden>·</span>
-                  <span className="inline-flex items-center gap-1">
-                    <Eye className="h-4 w-4" />
-                    {formatViews(post.views)}
-                  </span>
+                  <ViewCount slug={post.slug} initial={post.views} />
                 </div>
               </header>
 

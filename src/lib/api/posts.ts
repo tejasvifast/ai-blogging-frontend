@@ -21,6 +21,12 @@ export const postsApi = {
   getBySlug: (slug: string) =>
     unwrap<Post>(apiClient.get<ApiSuccess<Post>>(`/posts/${slug}`)),
 
+  /** Count a reader view (the backend counts each IP once per post per 24h). */
+  recordView: (slug: string) =>
+    unwrap<{ views: number }>(
+      apiClient.post<ApiSuccess<{ views: number }>>(`/posts/${slug}/view`),
+    ),
+
   // ── Admin (require Bearer) ──
   adminList: (params?: AdminPostListParams) =>
     unwrapList<Post>(apiClient.get<ApiSuccess<Post[]>>("/admin/posts", { params })),
