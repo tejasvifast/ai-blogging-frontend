@@ -13,14 +13,19 @@ import type { Post } from "@/types";
 export function PostCard({
   post,
   priority = false,
+  headingLevel = 3,
   className,
 }: {
   post: Post;
   priority?: boolean;
+  /** 2 when the grid sits directly under the page's h1 (keeps heading order valid). */
+  headingLevel?: 2 | 3;
   className?: string;
 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article
+      data-post={post.slug}
       className={cn(
         "group relative flex flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg",
         className,
@@ -49,14 +54,14 @@ export function PostCard({
           </span>
         </div>
 
-        <h3 className="font-serif text-xl font-bold leading-snug tracking-tight">
+        <Heading className="font-serif text-xl font-bold leading-snug tracking-tight">
           <Link
             href={`/blog/${post.slug}`}
             className="transition-colors hover:text-[var(--color-primary)]"
           >
             {post.title}
           </Link>
-        </h3>
+        </Heading>
 
         {post.excerpt && (
           <p className="mt-2 line-clamp-2 text-sm text-[var(--color-muted-foreground)]">
@@ -64,7 +69,7 @@ export function PostCard({
           </p>
         )}
 
-        <div className="mt-auto flex items-center gap-3 pt-5 text-sm text-[var(--color-muted-foreground)]">
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-5 text-sm text-[var(--color-muted-foreground)]">
           <Avatar name={post.author.name} src={post.author.avatar} />
           <span className="font-medium text-[var(--color-foreground)]">{post.author.name}</span>
           <span aria-hidden>·</span>
