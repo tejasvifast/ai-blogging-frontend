@@ -2,6 +2,37 @@
 
 Guide for working in this repo. Keep it current when architecture changes.
 
+## MANDATORY TECHSAHI QUALITY RULES (read before any change)
+
+1. Read `TECHSAHI_QUALITY_STANDARDS.md`. It is the same file in both repos; edit both copies together.
+2. Follow all established editorial, SEO, design, performance and accessibility standards.
+3. Never lower existing website quality for convenience or development speed.
+4. Never publish low-quality, repetitive, generic or factually unverified articles.
+5. Never fabricate sources, statistics, product testing or personal experiences.
+6. Preserve existing SEO, responsive design and functionality.
+7. Run the relevant checks after implementation:
+   - `npm run quality` in each repo;
+   - frontend `npm run quality:check` against a local `next start` or production;
+   - backend `npm run quality:content` after content changes.
+8. Check for regressions against `quality/score-history.md` (frontend repo) before calling a task done.
+
+**New blog posts:**
+- Follow the mandatory checklist (standards §2).
+- Research reliable sources and verify every technical claim.
+- Add original insight and practical value, in natural, readable language.
+- Satisfy the search intent fully.
+- Review the final article before publishing. The pipeline's gate never auto-publishes a failing draft.
+
+**Website changes:**
+- Evaluate the impact on the quality baseline.
+- Keep branding and UX consistent and avoid unnecessary dependencies.
+- Verify mobile (390px), tablet (768px) and desktop.
+
+**Quality gate:**
+- A task is not complete if it introduces an unresolved quality regression.
+- If a request conflicts with the standards, explain the conflict and propose a solution that keeps quality.
+- Never manipulate quality scores. Report real improvements and regressions honestly.
+
 ## What this is
 Next.js 15 (App Router) frontend for the AI blogging platform: a public editorial
 blog plus an **admin panel** for managing posts, taxonomy, AI generation, scheduling,
@@ -44,7 +75,7 @@ src/
                   #   table, textarea, select, dialog, tabs, switch, skeleton…)
     admin/        # admin panel components (AdminSidebar, PostForm, per-section clients)
     public/       # blog UI (Header, PostCard, MarkdownContent, Pagination…)
-    shared/       # Providers (Auth+Query+Theme+Toaster), ThemeToggle
+    shared/       # Providers (Theme+Toaster, all pages), AppProviders (Session+Query: admin/login only), ThemeToggle
     auth/         # LoginForm
   lib/
     auth.ts       # NextAuth instance: handlers, auth(), signIn/out, callbacks
@@ -123,6 +154,12 @@ Update it when you finish a significant piece of work.
   page-level `alternates` replaces the root layout's.
 - Post views: `ViewCount` pings `POST /posts/:slug/view` once per session; cards show the cached count.
 - Don't run `next build` while `npm run dev` is running here — both use `.next` and dev breaks.
+- Public pages ship no session/React Query code: `AppProviders` wraps only `(admin)` and `(auth)`. Public
+  components must not use `useSession`, `useAuth` or react-query hooks (search is server-rendered).
+- `htmlLimitedBots: /.*/` in `next.config.ts` puts metadata in `<head>` for every client (Next otherwise
+  streams it into `<body>` for non-bots); `scripts/quality-check.mjs` relies on it.
+- Post cards, the hero and Popular items carry `data-post="<slug>"`; the quality crawl uses it to catch
+  homepage duplicates. Keep it when changing those components.
 
 ## Working rules (learned the hard way)
 - **Repo is public — never commit `.env.local`, keys, or raw Claude transcripts.**
