@@ -5,7 +5,18 @@ import { PopularPosts } from "@/components/public/PopularPosts";
 import { CategorySection } from "@/components/public/CategorySection";
 import { NewsletterCTA } from "@/components/public/NewsletterCTA";
 import { publicApi } from "@/lib/api/public.server";
+import { buildPageMetadata } from "@/lib/seo";
+import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/constants";
+import type { Metadata } from "next";
 import type { Category, Post } from "@/types";
+
+const HOME_TITLE = `${SITE_NAME} — AI, Software & Gadgets Explained`;
+
+export const metadata: Metadata = {
+  ...buildPageMetadata({ title: HOME_TITLE, description: SITE_DESCRIPTION, path: "/" }),
+  // The layout template would append " · TechSahi" a second time.
+  title: { absolute: HOME_TITLE },
+};
 
 // ISR — must be a static literal for Next's analyzer (mirrors ISR_REVALIDATE).
 export const revalidate = 3600;
@@ -68,6 +79,15 @@ export default async function HomePage() {
 
   return (
     <div className="pb-8">
+      <Container className="pt-10">
+        <h1 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+          AI, software and gadgets, explained clearly
+        </h1>
+        <p className="mt-3 max-w-2xl text-lg text-[var(--color-muted-foreground)]">
+          {SITE_DESCRIPTION} Every guide links to the sources behind it.
+        </p>
+      </Container>
+
       {hero && (
         <Container className="pt-8">
           <FeaturedPost post={hero} />

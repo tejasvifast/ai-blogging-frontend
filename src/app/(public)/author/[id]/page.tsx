@@ -6,7 +6,7 @@ import { PostGrid } from "@/components/public/PostGrid";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { publicApi } from "@/lib/api/public.server";
 import { buildPageMetadata } from "@/lib/seo";
-import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { breadcrumbJsonLd, personJsonLd } from "@/lib/jsonld";
 import { initials } from "@/lib/format";
 import type { Post, PublicAuthor } from "@/types";
 
@@ -61,6 +61,7 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
   return (
     <Container className="py-10 sm:py-14">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd data={personJsonLd({ ...author, id })} />
       <Breadcrumbs items={crumbs} />
 
       <header className="mb-10 mt-8 flex flex-col items-center text-center">

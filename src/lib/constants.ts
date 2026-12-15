@@ -32,7 +32,7 @@ export const SITE_URL = required(
 export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? "YourBlog";
 export const SITE_DESCRIPTION =
   process.env.NEXT_PUBLIC_SITE_DESCRIPTION ??
-  "Fresh, AI-curated writing on the things that matter.";
+  "Clear, practical guides to AI, software and gadgets — what's worth your time and money.";
 
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
 export const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? "";

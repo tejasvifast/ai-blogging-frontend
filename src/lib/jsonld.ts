@@ -1,4 +1,4 @@
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./constants";
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./constants";
 import { absoluteUrl, ogImageUrl } from "./seo";
 import type { Post } from "@/types";
 
@@ -44,14 +44,16 @@ export function breadcrumbJsonLd(items: { name: string; href: string }[]) {
   };
 }
 
-/** JSON-LD `Organization` — emitted in the root layout. */
+/** JSON-LD `Organization` — emitted on every public page by `(public)/layout.tsx`. */
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
     url: SITE_URL,
-    logo: absoluteUrl("/icon.png"),
+    description: SITE_DESCRIPTION,
+    email: CONTACT_EMAIL,
+    logo: { "@type": "ImageObject", url: absoluteUrl("/icon"), width: 192, height: 192 },
   };
 }
 
@@ -71,5 +73,18 @@ export function websiteJsonLd() {
       },
       "query-input": "required name=search_term_string",
     },
+  };
+}
+
+/** JSON-LD `Person` for an author page — only fields backed by real profile data. */
+export function personJsonLd(author: { id: string; name: string; bio?: string | null; avatar?: string | null }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: author.name,
+    url: absoluteUrl(`/author/${author.id}`),
+    ...(author.bio ? { description: author.bio } : {}),
+    ...(author.avatar ? { image: author.avatar } : {}),
+    worksFor: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   };
 }

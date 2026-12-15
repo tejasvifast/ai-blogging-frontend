@@ -26,9 +26,9 @@ export function FeaturedPost({ post }: { post: Post }) {
       <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
         <div className="max-w-3xl">
           <Badge className="mb-4">{post.category.name}</Badge>
-          <h1 className="font-serif text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="font-serif text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
             {post.title}
-          </h1>
+          </h2>
           {post.excerpt && (
             <p className="mt-4 line-clamp-2 max-w-2xl text-base text-white/80 sm:text-lg">
               {post.excerpt}
@@ -40,8 +40,7 @@ export function FeaturedPost({ post }: { post: Post }) {
             <time dateTime={postDate(post)}>{formatDate(postDate(post))}</time>
             <span aria-hidden>·</span>
             <span>{readingTimeLabel(post)}</span>
-            <span aria-hidden>·</span>
-            <Views views={post.views} />
+            <Views views={post.views} separator />
           </div>
         </div>
       </div>
