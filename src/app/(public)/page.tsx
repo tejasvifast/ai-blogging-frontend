@@ -49,15 +49,24 @@ async function getHomeData() {
     .sort((a, b) => (b._count?.posts ?? 0) - (a._count?.posts ?? 0))
     .slice(0, 3);
 
-  const categorySections = await Promise.all(
-    topCategories.map(async (category) => {
-      const res = await safe(publicApi.listPosts({ category: category.slug, limit: 3 }), {
+  // Each article appears once on the page: category rows skip posts already shown in
+  // the hero, Latest or Popular (and in an earlier category row).
+  const shown = new Set([hero, ...latestPosts, ...popular.items].filter(Boolean).map((p) => p!.id));
+  const fetched = await Promise.all(
+    topCategories.map((category) =>
+      safe(publicApi.listPosts({ category: category.slug, limit: 9 }), {
         items: [] as Post[],
         meta: undefined,
-      });
-      return { category, posts: res.items };
-    }),
+      }),
+    ),
   );
+  const categorySections = topCategories
+    .map((category, i) => {
+      const posts = fetched[i]!.items.filter((p) => !shown.has(p.id)).slice(0, 3);
+      posts.forEach((p) => shown.add(p.id));
+      return { category, posts };
+    })
+    .filter((s) => s.posts.length > 0);
 
   return { hero, latestPosts, popular: popular.items, categorySections };
 }

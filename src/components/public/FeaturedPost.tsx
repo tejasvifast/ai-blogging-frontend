@@ -10,6 +10,7 @@ export function FeaturedPost({ post }: { post: Post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
+      data-post={post.slug}
       className="group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl sm:aspect-[16/10] lg:aspect-[2/1]"
     >
       <PostCover

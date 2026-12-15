@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatViews } from "@/lib/format";
+import { Views } from "./ViewCount";
 import type { Post } from "@/types";
 
 /** Numbered top-N list for the sidebar. */
@@ -13,8 +13,8 @@ export function PopularPosts({ posts }: { posts: Post[] }) {
       </h2>
       <ol className="mt-4 space-y-5">
         {posts.slice(0, 5).map((post, i) => (
-          <li key={post.id} className="flex gap-4">
-            <span className="font-serif text-2xl font-bold leading-none text-[var(--color-border)]">
+          <li key={post.id} data-post={post.slug} className="flex gap-4">
+            <span className="font-serif text-2xl font-bold leading-none text-[var(--color-muted-foreground)]" aria-hidden>
               {String(i + 1).padStart(2, "0")}
             </span>
             <div className="min-w-0">
@@ -27,7 +27,7 @@ export function PopularPosts({ posts }: { posts: Post[] }) {
                 </Link>
               </h3>
               <p className="mt-1 text-xs text-[var(--color-muted-foreground)]">
-                {post.category.name} · {formatViews(post.views)} views
+                {post.category.name} <Views views={post.views} separator />
               </p>
             </div>
           </li>
