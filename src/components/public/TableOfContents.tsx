@@ -5,7 +5,14 @@ import { cn } from "@/lib/utils";
 import type { TocItem } from "@/lib/toc";
 
 /** Sticky TOC with IntersectionObserver-based scroll spy. */
-export function TableOfContents({ items }: { items: TocItem[] }) {
+export function TableOfContents({
+  items,
+  hideLabel = false,
+}: {
+  items: TocItem[];
+  /** The mobile <details> already shows "On this page" in its summary. */
+  hideLabel?: boolean;
+}) {
   const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
@@ -33,9 +40,11 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
 
   return (
     <nav aria-label="Table of contents" className="text-sm">
-      <p className="mb-3 font-semibold uppercase tracking-wider text-[var(--color-muted-foreground)]">
-        On this page
-      </p>
+      {!hideLabel && (
+        <p className="mb-3 font-semibold uppercase tracking-wider text-[var(--color-muted-foreground)]">
+          On this page
+        </p>
+      )}
       <ul className="space-y-2 border-l border-[var(--color-border)]">
         {items.map((item) => (
           <li key={item.id} className={item.level === 3 ? "pl-4" : ""}>

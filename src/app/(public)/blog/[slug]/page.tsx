@@ -106,8 +106,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
               </div>
             </div>
 
-            {/* Article */}
-            <div className="min-w-0">
+            {/* Article — capped at a readable line length until the side rails appear */}
+            <div className="mx-auto w-full min-w-0 max-w-[720px] lg:max-w-none">
               <header className="mb-8">
                 <Link href={`/category/${post.category.slug}`}>
                   <Badge>{post.category.name}</Badge>
@@ -154,7 +154,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                 </div>
                 {post.coverImage && post.coverImageCredit && (
                   <figcaption className="mt-2 text-xs text-[var(--color-muted-foreground)]">
-                    {post.coverImageCredit}
+                    <CoverCredit credit={post.coverImageCredit} />
                   </figcaption>
                 )}
               </figure>
@@ -163,7 +163,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                 <details className="mb-8 rounded-lg border border-[var(--color-border)] p-4 lg:hidden">
                   <summary className="cursor-pointer font-medium">On this page</summary>
                   <div className="mt-3">
-                    <TableOfContents items={toc} />
+                    <TableOfContents items={toc} hideLabel />
                   </div>
                 </details>
               )}
@@ -220,5 +220,21 @@ function AuthorAvatar({ name, src }: { name: string; src: string | null }) {
     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-muted)] text-xs font-semibold">
       {initials(name)}
     </span>
+  );
+}
+
+const UNSPLASH = "https://unsplash.com/?utm_source=techsahi&utm_medium=referral";
+
+/** "Photo by X on Unsplash" with Unsplash linked, as its attribution guidelines ask. */
+function CoverCredit({ credit }: { credit: string }) {
+  const m = credit.match(/^(.*)\bon Unsplash$/);
+  if (!m) return <>{credit}</>;
+  return (
+    <>
+      {m[1]}on{" "}
+      <a href={UNSPLASH} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+        Unsplash
+      </a>
+    </>
   );
 }

@@ -219,3 +219,25 @@
   letter-spacing: -0.01em;
   scroll-margin-top: 6rem;
 }
+
+/* Wide Markdown tables scroll inside their own box on small screens. */
+.article-body .table-scroll {
+  overflow-x: auto;
+  margin: 1.75em 0;
+  -webkit-overflow-scrolling: touch;
+}
+.article-body .table-scroll > table {
+  margin: 0;
+  min-width: 32rem;
+}
+.article-body .table-scroll:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* The Sources list reads as reference material, not body copy. */
+.article-body h2#sources + ul,
+.article-body h2#sources + ol {
+  font-size: 0.875em;
+  color: var(--color-muted-foreground);
+}

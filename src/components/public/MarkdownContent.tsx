@@ -64,6 +64,15 @@ export function MarkdownContent({ content }: { content: string }) {
         </>
       );
     },
+    // Wide comparison tables scroll sideways on phones instead of overflowing the page.
+    table: (props) => {
+      const { node: _node, ...rest } = props as typeof props & { node?: unknown };
+      return (
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Table">
+          <table {...rest} />
+        </div>
+      );
+    },
     a: (props) => {
       const { node: _node, href, ...rest } = props as typeof props & { node?: unknown };
       const external = href?.startsWith("http");

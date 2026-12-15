@@ -21,10 +21,12 @@ export function CodeBlock(props: React.HTMLAttributes<HTMLPreElement>) {
 
   return (
     <div className="group relative my-6">
+      {/* Always visible on touch screens; with a mouse it appears on hover or keyboard focus. */}
       <button
+        type="button"
         onClick={copy}
-        aria-label="Copy code"
-        className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-black/40 text-white/70 opacity-0 backdrop-blur transition-opacity hover:text-white group-hover:opacity-100"
+        aria-label={copied ? "Copied" : "Copy code"}
+        className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-black/40 text-white/70 backdrop-blur transition-opacity hover:text-white focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
       >
         {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
       </button>
