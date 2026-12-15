@@ -35,6 +35,9 @@ const ARCHIVED_POST_REDIRECTS: Array<[from: string, to: string]> = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Put <title>/meta/canonical in <head> for every client, not just the bots Next.js
+  // recognises: link-preview tools, SEO checkers and smaller crawlers read only <head>.
+  htmlLimitedBots: /.*/,
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

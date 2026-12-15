@@ -77,9 +77,13 @@ export function buildPageMetadata(opts: {
   noIndexFollow?: boolean;
 }): Metadata {
   const url = absoluteUrl(opts.path);
+  // Paginated listings share page 1's description; number them so each page's is unique.
+  const pageNo = opts.path.match(/[?&]page=(\d+)/)?.[1];
+  const description =
+    opts.description && pageNo ? `${opts.description} Page ${pageNo}.` : opts.description;
   return {
     title: opts.title,
-    description: opts.description,
+    description,
     alternates: { canonical: url, types: RSS_ALTERNATE },
     robots: opts.noIndex
       ? { index: false, follow: false }
@@ -88,11 +92,11 @@ export function buildPageMetadata(opts: {
         : undefined,
     openGraph: {
       title: opts.title,
-      description: opts.description,
+      description,
       url,
       siteName: SITE_NAME,
       images: [{ url: ogImageUrl(opts.title), width: 1200, height: 630 }],
     },
-    twitter: { card: "summary_large_image", title: opts.title, description: opts.description },
+    twitter: { card: "summary_large_image", title: opts.title, description },
   };
 }

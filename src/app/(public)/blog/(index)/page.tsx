@@ -70,7 +70,7 @@ export default async function BlogPage({
         <p className="mt-3 text-[var(--color-muted-foreground)]">
           {search
             ? `Showing results for “${search}”`
-            : "Ideas, guides, and stories — fresh from the archive."}
+            : "Every TechSahi guide to AI, software and gadgets, newest first."}
         </p>
       </header>
 
@@ -81,6 +81,7 @@ export default async function BlogPage({
           <input
             type="search"
             name="search"
+            aria-label="Search articles"
             defaultValue={search ?? ""}
             placeholder="Search articles…"
             className="h-10 w-full rounded-md border border-[var(--color-border)] bg-transparent pl-9 pr-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ring)]"
@@ -91,7 +92,9 @@ export default async function BlogPage({
       </form>
 
       <FilterBar
-        categories={categories.map((c) => ({ name: c.name, slug: c.slug }))}
+        categories={categories
+          .filter((c) => (c._count?.posts ?? 0) > 0 || c.slug === category)
+          .map((c) => ({ name: c.name, slug: c.slug }))}
         activeCategory={category}
         activeSort={sort}
       />
@@ -105,7 +108,7 @@ export default async function BlogPage({
             </p>
           </div>
         ) : (
-          <PostGrid posts={listing.items} priorityCount={2} />
+          <PostGrid posts={listing.items} priorityCount={2} headingLevel={2} />
         )}
       </div>
 

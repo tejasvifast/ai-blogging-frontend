@@ -39,7 +39,7 @@ export async function generateMetadata({
   const thin = (tag?._count?.posts ?? 0) < MIN_INDEXABLE_TAG_POSTS;
   return buildPageMetadata({
     title: page > 1 ? `#${name} — page ${page}` : `#${name}`,
-    description: `Articles tagged “${name}”.`,
+    description: `TechSahi guides and explainers tagged “${name}”.`,
     path: sp.sort ? `/tag/${slug}` : pagedPath(`/tag/${slug}`, page),
     noIndexFollow: thin || Boolean(sp.sort),
   });
@@ -92,7 +92,7 @@ export default async function TagPage({
           No posts with this tag yet.
         </p>
       ) : (
-        <PostGrid posts={listing.items} priorityCount={2} />
+        <PostGrid posts={listing.items} priorityCount={2} headingLevel={2} />
       )}
 
       <Pagination

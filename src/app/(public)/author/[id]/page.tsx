@@ -86,7 +86,7 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
         </p>
       </header>
 
-      <PostGrid posts={posts} priorityCount={2} />
+      <PostGrid posts={posts} priorityCount={2} headingLevel={2} />
     </Container>
   );
 }

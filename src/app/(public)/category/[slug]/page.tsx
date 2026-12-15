@@ -95,7 +95,7 @@ export default async function CategoryPage({
           No posts in this category yet.
         </p>
       ) : (
-        <PostGrid posts={listing.items} priorityCount={2} />
+        <PostGrid posts={listing.items} priorityCount={2} headingLevel={2} />
       )}
 
       <Pagination
