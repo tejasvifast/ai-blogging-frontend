@@ -102,6 +102,12 @@ Backend mutations POST `/api/revalidate` (secret-guarded) to invalidate cache ta
   origin for the running host, and `AUTH_GOOGLE_ID` must match the backend's
   `GOOGLE_CLIENT_ID` (backend verifies the id_token audience).
 
+## Content rules
+Any article work (writing, editing, fixing posts) must follow the backend's
+`../ai-blogging-backend/docs/content-rules.md` — research first, never invent facts/sources/testing,
+cite sources, pass the quality gate. Legal pages (privacy, terms, disclaimer, about) must describe only
+what the site really does: update them before enabling ads, affiliate tags or new tracking.
+
 ## Project status & history
 Full session log (shared with the backend): `docs/claude-session-history.md`.
 Update it when you finish a significant piece of work.
