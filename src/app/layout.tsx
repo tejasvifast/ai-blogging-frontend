@@ -4,6 +4,7 @@ import Script from "next/script";
 import { GoogleAnalytics } from "@/components/shared/GoogleAnalytics";
 import { Providers } from "@/components/shared/Providers";
 import { ADSENSE_CLIENT, GA_ID, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
+import { RSS_ALTERNATE } from "@/lib/seo";
 import "@/styles/globals.css";
 
 const inter = Inter({
@@ -39,6 +40,13 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   openGraph: { siteName: SITE_NAME, type: "website", url: SITE_URL },
   twitter: { card: "summary_large_image" },
+  // Large image previews let posts show with big images in Google Discover/Search.
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  alternates: { types: RSS_ALTERNATE },
   // Lets AdSense verify site ownership during review.
   ...(ADSENSE_CLIENT ? { other: { "google-adsense-account": ADSENSE_CLIENT } } : {}),
 };

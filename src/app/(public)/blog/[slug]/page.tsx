@@ -10,7 +10,7 @@ import { TableOfContents } from "@/components/public/TableOfContents";
 import { SocialShare } from "@/components/public/SocialShare";
 import { MarkdownContent } from "@/components/public/MarkdownContent";
 import { AuthorBio } from "@/components/public/AuthorBio";
-import { RelatedPosts } from "@/components/public/RelatedPosts";
+import { LatestPosts, RelatedPosts } from "@/components/public/RelatedPosts";
 import { ViewCount } from "@/components/public/ViewCount";
 import { NewsletterCTA } from "@/components/public/NewsletterCTA";
 import { AdSlot } from "@/components/shared/AdSlot";
@@ -33,17 +33,28 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return buildPostMetadata(post);
 }
 
-async function getRelated(post: Post): Promise<Post[]> {
-  try {
-    const { items } = await publicApi.listPosts({
-      category: post.category.slug,
-      limit: 4,
-      sort: "newest",
-    });
-    return items.filter((p) => p.id !== post.id).slice(0, 3);
-  } catch {
-    return [];
-  }
+/**
+ * Internal links under the article: 3 related posts (same category first,
+ * topped up from the newest posts) plus 4 more of the latest posts. More links
+ * between posts help readers keep reading and help Google find new pages.
+ */
+async function getRelated(post: Post): Promise<{ related: Post[]; latest: Post[] }> {
+  const [sameCategory, newest] = await Promise.all([
+    publicApi
+      .listPosts({ category: post.category.slug, limit: 4, sort: "newest" })
+      .then((r) => r.items)
+      .catch(() => [] as Post[]),
+    publicApi
+      .listPosts({ limit: 12, sort: "newest" })
+      .then((r) => r.items)
+      .catch(() => [] as Post[]),
+  ]);
+  const seen = new Set([post.id]);
+  const take = (list: Post[], n: number) =>
+    list.filter((p) => !seen.has(p.id)).slice(0, n).map((p) => (seen.add(p.id), p));
+  const related = take(sameCategory, 3);
+  related.push(...take(newest, 3 - related.length));
+  return { related, latest: take(newest, 4) };
 }
 
 export default async function PostPage({ params }: { params: Promise<Params> }) {
@@ -51,7 +62,10 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   const post = await publicApi.getPost(slug).catch(() => null);
   if (!post) notFound();
 
-  const [related, toc] = await Promise.all([getRelated(post), extractToc(post.content)]);
+  const [{ related, latest }, toc] = await Promise.all([
+    getRelated(post),
+    extractToc(post.content),
+  ]);
   const url = absoluteUrl(`/blog/${post.slug}`);
   const crumbs = [
     { name: "Home", href: "/" },
@@ -159,6 +173,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         <Container className="mt-16">
           <AdSlot slot="before-related" reserveHeight={280} className="mb-16" />
           <RelatedPosts posts={related} />
+          <LatestPosts posts={latest} />
         </Container>
       </article>
 

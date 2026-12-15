@@ -1,5 +1,5 @@
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./constants";
-import { absoluteUrl } from "./seo";
+import { absoluteUrl, ogImageUrl } from "./seo";
 import type { Post } from "@/types";
 
 /** JSON-LD `Article` for a post. */
@@ -11,7 +11,7 @@ export function articleJsonLd(post: Post) {
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     headline: post.title,
     description: post.metaDescription ?? post.excerpt ?? undefined,
-    image: post.coverImage ? [post.coverImage] : undefined,
+    image: [post.coverImage ?? ogImageUrl(post.title, { category: post.category.name })],
     datePublished: post.publishedAt ?? post.createdAt,
     dateModified: post.updatedAt,
     author: {
@@ -22,7 +22,7 @@ export function articleJsonLd(post: Post) {
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
-      logo: { "@type": "ImageObject", url: absoluteUrl("/icon.png") },
+      logo: { "@type": "ImageObject", url: absoluteUrl("/icon"), width: 192, height: 192 },
     },
     articleSection: post.category.name,
     keywords: post.keywords.join(", ") || undefined,

@@ -6,7 +6,15 @@ export function absoluteUrl(path: string): string {
   return new URL(path, SITE_URL).toString();
 }
 
-/** Dynamic OG image URL (served by /api/og — step 9). */
+/**
+ * RSS feed link for <head>. Pages that set `alternates` (canonical) replace the
+ * root layout's, so every page builder includes it.
+ */
+export const RSS_ALTERNATE = {
+  "application/rss+xml": [{ url: "/rss.xml", title: SITE_NAME }],
+};
+
+/** Dynamic OG image URL (served by src/app/api/og/route.tsx). */
 export function ogImageUrl(title: string, extra?: { category?: string }): string {
   const params = new URLSearchParams({ title });
   if (extra?.category) params.set("category", extra.category);
@@ -25,7 +33,7 @@ export function buildPostMetadata(post: Post): Metadata {
     title,
     description,
     keywords: post.keywords.length ? post.keywords : undefined,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: RSS_ALTERNATE },
     authors: [{ name: post.author.name }],
     openGraph: {
       type: "article",
@@ -60,7 +68,7 @@ export function buildPageMetadata(opts: {
   return {
     title: opts.title,
     description: opts.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: RSS_ALTERNATE },
     robots: opts.noIndex ? { index: false, follow: false } : undefined,
     openGraph: {
       title: opts.title,

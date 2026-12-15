@@ -7,6 +7,9 @@ import type { Components } from "react-markdown";
 import { CodeBlock } from "./CodeBlock";
 import { AdSlot } from "@/components/shared/AdSlot";
 
+/** Amazon / Flipkart store links (product links in AI articles). */
+const STORE_LINK = /^https?:\/\/(www\.)?(amazon\.(com|co\.uk|in)|flipkart\.com)\//i;
+
 /** Rough count of top-level paragraphs to place the mid-article ad. */
 function countParagraphs(md: string): number {
   let inFence = false;
@@ -64,11 +67,18 @@ export function MarkdownContent({ content }: { content: string }) {
     a: (props) => {
       const { node: _node, href, ...rest } = props as typeof props & { node?: unknown };
       const external = href?.startsWith("http");
+      // Store links (Amazon/Flipkart, possibly affiliate) must be marked sponsored for Google.
+      const store = external && STORE_LINK.test(href ?? "");
       return (
         <a
           href={href}
           {...rest}
-          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          {...(external
+            ? {
+                target: "_blank",
+                rel: store ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer",
+              }
+            : {})}
         />
       );
     },
