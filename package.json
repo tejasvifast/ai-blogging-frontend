@@ -13,7 +13,12 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
-    "postbuild": "next-sitemap"
+    "postbuild": "next-sitemap",
+    "quality": "npm run typecheck && npm run lint && npm run build",
+    "quality:check": "node scripts/quality-check.mjs",
+    "quality:lighthouse": "node scripts/lighthouse.mjs",
+    "quality:score": "node scripts/quality-score.mjs",
+    "quality:responsive": "node scripts/responsive-check.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

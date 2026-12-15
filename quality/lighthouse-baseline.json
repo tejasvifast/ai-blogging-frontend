@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-16",
+ "base": "https://techsahi.com",
+ "note": "Production before the quality-system changes (best of 2 runs per page).",
+ "results": {
+  "mobile /": {
+   "performance": 90,
+   "accessibility": 96,
+   "best-practices": 100,
+   "seo": 100,
+   "lcpMs": 3569,
+   "cls": 0,
+   "tbtMs": 6,
+   "failedAudits": [
+    "color-contrast"
+   ]
+  },
+  "mobile /blog": {
+   "performance": 94,
+   "accessibility": 98,
+   "best-practices": 100,
+   "seo": 92,
+   "lcpMs": 3100,
+   "cls": 0,
+   "tbtMs": 10,
+   "failedAudits": [
+    "heading-order",
+    "meta-description",
+    "bf-cache"
+   ]
+  },
+  "mobile /category/technology": {
+   "performance": 88,
+   "accessibility": 98,
+   "best-practices": 100,
+   "seo": 92,
+   "lcpMs": 3846,
+   "cls": 0,
+   "tbtMs": 4,
+   "failedAudits": [
+    "heading-order",
+    "meta-description",
+    "bf-cache"
+   ]
+  },
+  "mobile /blog/typescript-vs-javascript-which-should-you-pick-in-2026": {
+   "performance": 94,
+   "accessibility": 100,
+   "best-practices": 100,
+   "seo": 100,
+   "lcpMs": 3028,
+   "cls": 0,
+   "tbtMs": 4,
+   "failedAudits": []
+  },
+  "mobile /blog/best-laptops-2026-top-5-picks-and-buying-guide": {
+   "performance": 90,
+   "accessibility": 100,
+   "best-practices": 100,
+   "seo": 100,
+   "lcpMs": 3616,
+   "cls": 0,
+   "tbtMs": 4,
+   "failedAudits": []
+  },
+  "mobile /about": {
+   "performance": 96,
+   "accessibility": 100,
+   "best-practices": 100,
+   "seo": 100,
+   "lcpMs": 2849,
+   "cls": 0,
+   "tbtMs": 17,
+   "failedAudits": []
+  },
+  "desktop /": {
+   "performance": 99,
+   "accessibility": 96,
+   "best-practices": 100,
+   "seo": 100,
+   "lcpMs": 858,
+   "cls": 0,
+   "tbtMs": 0,
+   "failedAudits": [
+    "color-contrast"
+   ]
+  },
+  "desktop /blog": {
+   "performance": 100,
+   "accessibility": 98,
+   "best-practices": 100,
+   "seo": 92,
+   "lcpMs": 746,
+   "cls": 0,
+   "tbtMs": 0,
+   "failedAudits": [
+    "heading-order",
+    "meta-description",
+    "bf-cache"
+   ]
+  },
+  "desktop /category/technology": {
+   "performance": 98,
+   "accessibility": 98,
+   "best-practices": 100,
+   "seo": 92,
+   "lcpMs": 1143,
+   "cls": 0,
+   "tbtMs": 0,
+   "failedAudits": [
+    "heading-order",
+    "meta-description",
+    "bf-cache"
+   ]
+  },
+  "desktop /blog/typescript-vs-javascript-which-should-you-pick-in-2026": {
+   "performance": 99,
+   "accessibility": 100,
+   "best-practices": 100,
+   "seo": 100,
+   "lcpMs": 985,
+   "cls": 0,
+   "tbtMs": 0,
+   "failedAudits": []
+  },
+  "desktop /blog/best-laptops-2026-top-5-picks-and-buying-guide": {
+   "performance": 99,
+   "accessibility": 100,
+   "best-practices": 100,
+   "seo": 100,
+   "lcpMs": 974,
+   "cls": 0,
+   "tbtMs": 0,
+   "failedAudits": []
+  },
+  "desktop /about": {
+   "performance": 100,
+   "accessibility": 100,
+   "best-practices": 100,
+   "seo": 100,
+   "lcpMs": 814,
+   "cls": 0,
+   "tbtMs": 0,
+   "failedAudits": []
+  }
+ }
+}
