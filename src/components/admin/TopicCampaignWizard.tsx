@@ -163,7 +163,7 @@ function SetupForm({ onCreated }: { onCreated: (id: string) => void }) {
       seedTopic: "",
       topicsText: "",
       days: 1,
-      geo: "IN",
+      geo: "US",
       categoryId: "",
       provider: "anthropic",
       contentModel: "",
@@ -273,13 +273,14 @@ function SetupForm({ onCreated }: { onCreated: (id: string) => void }) {
                 id="topicsText"
                 rows={6}
                 placeholder={
-                  "Best laptops under ₹40,000 in India\nHow to save income tax in 2026\n…"
+                  "Best budget laptops for students in 2026\nChatGPT vs Claude vs Gemini for writing\n…"
                 }
                 {...form.register("topicsText")}
               />
               <p className="text-xs text-[var(--color-muted-foreground)]">
                 {topics.length} {topics.length === 1 ? "post" : "posts"} — one per topic.
-                You&apos;ll set the times next.
+                You&apos;ll set the times next. Articles are written for US/UK readers unless a
+                topic names another country (e.g. &quot;in India&quot;).
               </p>
             </div>
           ) : (
@@ -287,7 +288,7 @@ function SetupForm({ onCreated }: { onCreated: (id: string) => void }) {
               <Label htmlFor="seedTopic">Topic</Label>
               <Input
                 id="seedTopic"
-                placeholder="e.g. electric vehicles in India"
+                placeholder="e.g. AI gadgets, budget laptops, smart home"
                 {...form.register("seedTopic", {
                   validate: (v) =>
                     manual || v.trim().length >= 3 || "Enter a topic (at least 3 characters)",
@@ -323,12 +324,14 @@ function SetupForm({ onCreated }: { onCreated: (id: string) => void }) {
                   <Input
                     id="geo"
                     maxLength={2}
-                    placeholder="IN"
+                    placeholder="US"
                     {...form.register("geo", {
                       validate: (v) => manual || /^[A-Za-z]{2}$/.test(v),
                     })}
                   />
-                  <p className="text-xs text-[var(--color-muted-foreground)]">2-letter code</p>
+                  <p className="text-xs text-[var(--color-muted-foreground)]">
+                    2-letter code. Ideas lean US/UK either way, using what US/UK readers already read.
+                  </p>
                 </div>
               </>
             )}

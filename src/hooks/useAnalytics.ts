@@ -14,3 +14,12 @@ export function useGaOverview(range: GaRange) {
     placeholderData: keepPreviousData,
   });
 }
+
+/** Which posts, categories and searches bring US/UK readers. */
+export function useAudienceInsights() {
+  return useQuery({
+    queryKey: queryKeys.analytics.audience,
+    queryFn: () => analyticsApi.audience(),
+    staleTime: 30 * 60 * 1000,
+  });
+}

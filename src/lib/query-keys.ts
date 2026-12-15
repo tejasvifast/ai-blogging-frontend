@@ -36,6 +36,7 @@ export const queryKeys = {
   },
   analytics: {
     ga: (range: GaRange) => ["analytics", "ga", range] as const,
+    audience: ["analytics", "audience"] as const,
   },
   auth: {
     me: ["auth", "me"] as const,

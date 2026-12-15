@@ -18,6 +18,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AdminPageHeader } from "./AdminPageHeader";
 import { GaTrafficSection } from "./GaTrafficSection";
+import { AudienceSection } from "./AudienceSection";
 import { EmptyChart, tooltipStyle } from "./chartStyles";
 import { useAdminPosts } from "@/hooks/usePosts";
 import { useGenerationLogs } from "@/hooks/useAi";
@@ -86,6 +87,7 @@ export function AnalyticsClient() {
       />
 
       <GaTrafficSection />
+      <AudienceSection />
 
       <div className="mb-4">
         <h2 className="text-lg font-semibold">Content &amp; AI</h2>

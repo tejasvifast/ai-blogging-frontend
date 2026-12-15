@@ -211,3 +211,34 @@ export interface GaOverviewData {
 
 /** `configured: false` until GA4 credentials are set on the backend. */
 export type GaOverview = GaOverviewData | { configured: false; range: GaRange };
+
+/** GET /admin/analytics/audience — what brings US/UK readers (last 90 days). */
+export interface AudienceInsights {
+  generatedAt: ISODateString;
+  sources: { ga: boolean; searchConsole: boolean };
+  /** score = 3 × US/UK views + other views */
+  posts: Array<{
+    slug: string;
+    title: string;
+    category: string;
+    usUkViews: number;
+    otherViews: number;
+    score: number;
+  }>;
+  categories: Array<{
+    name: string;
+    slug: string;
+    usUkViews: number;
+    otherViews: number;
+    score: number;
+  }>;
+  queries: Array<{
+    query: string;
+    country: string;
+    page: string;
+    impressions: number;
+    clicks: number;
+    position: number;
+  }>;
+  hasData: boolean;
+}
