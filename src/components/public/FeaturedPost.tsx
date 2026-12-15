@@ -10,7 +10,7 @@ export function FeaturedPost({ post }: { post: Post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl sm:aspect-[2/1]"
+      className="group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl sm:aspect-[16/10] lg:aspect-[2/1]"
     >
       <PostCover
         src={post.coverImage}
@@ -26,7 +26,7 @@ export function FeaturedPost({ post }: { post: Post }) {
       <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
         <div className="max-w-3xl">
           <Badge className="mb-4">{post.category.name}</Badge>
-          <h2 className="font-serif text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="font-serif text-2xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
             {post.title}
           </h2>
           {post.excerpt && (
