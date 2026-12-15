@@ -1,0 +1,7 @@
+{
+  "C6": { "result": "partial", "date": "2026-12-16", "by": "independent editor agent", "evidence": "new seeded random sample after deploy: ai-coding-agents PASS, free-oracle-cloud-vm PASS, best-ai-robot-companies PARTIAL (no selection criteria; 37-word intro; one FAQ repeats the table)" },
+  "S6": { "result": "pass", "date": "2026-12-16", "by": "Search Console API", "evidence": "sitemap.xml re-downloaded 2026-12-15T19:32Z after deploy, 0 errors, 0 warnings" },
+  "U1": { "result": "pass", "date": "2026-12-16", "by": "screenshot review", "evidence": "390px dark and 768px light screenshots of the laptops guide and TypeScript article: tables scroll in their box, article column capped at 720px, no clipped text" },
+  "U5": { "result": "pass", "date": "2026-12-16", "by": "Lighthouse + screenshot review", "evidence": "color-contrast passes on all 12 runs; footer labels in UI sans; copy button visible on touch; Playfair/Source Serif split is the documented design baseline (§6)" },
+  "A2": { "result": "pass", "date": "2026-12-16", "by": "page text vs config", "evidence": "Privacy describes GA4 accurately; Terms/Disclaimer say no ads or affiliate earnings; AdSense client and affiliate IDs unset; About names the founder and editor only" }
+}
