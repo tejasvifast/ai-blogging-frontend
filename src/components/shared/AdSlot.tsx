@@ -10,27 +10,32 @@ declare global {
   }
 }
 
-/**
- * CLS-safe AdSense slot. Reserves exact height so ads never shift layout, and
- * lazy-loads when scrolled near the viewport.
- *
- * NOTE: consent gating (GDPR) is layered on in step 14 — until the cookie
- * banner grants consent, `AdSense` script isn't loaded, so this renders the
- * reserved placeholder only.
- */
-export function AdSlot({
-  slot,
-  format = "auto",
-  reserveHeight = 280,
-  lazyLoad = true,
-  className,
-}: {
+type AdSlotProps = {
   slot: string;
   format?: string;
   reserveHeight?: number;
   lazyLoad?: boolean;
   className?: string;
-}) {
+};
+
+/**
+ * CLS-safe AdSense slot. Reserves exact height so ads never shift layout, and
+ * lazy-loads when scrolled near the viewport. Renders nothing at all while
+ * AdSense isn't configured — no empty "Advertisement" boxes for readers (or
+ * AdSense reviewers) to see.
+ */
+export function AdSlot(props: AdSlotProps) {
+  if (!ADSENSE_CLIENT) return null;
+  return <AdUnit {...props} />;
+}
+
+function AdUnit({
+  slot,
+  format = "auto",
+  reserveHeight = 280,
+  lazyLoad = true,
+  className,
+}: AdSlotProps) {
   const ref = useRef<HTMLModElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(!lazyLoad);
@@ -55,7 +60,7 @@ export function AdSlot({
   // Request the ad once visible. Pushing onto the queue works even before the
   // AdSense script has loaded; the script drains it on startup.
   useEffect(() => {
-    if (!inView || pushed || !ADSENSE_CLIENT) return;
+    if (!inView || pushed) return;
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
       setPushed(true);
@@ -71,21 +76,15 @@ export function AdSlot({
       style={{ minHeight: reserveHeight }}
       aria-hidden
     >
-      {ADSENSE_CLIENT ? (
-        <ins
-          ref={ref}
-          className="adsbygoogle block w-full"
-          style={{ display: "block", minHeight: reserveHeight }}
-          data-ad-client={ADSENSE_CLIENT}
-          data-ad-slot={slot}
-          data-ad-format={format}
-          data-full-width-responsive="true"
-        />
-      ) : (
-        <div className="flex h-full w-full items-center justify-center rounded-lg border border-dashed border-[var(--color-border)] text-xs uppercase tracking-widest text-[var(--color-muted-foreground)]">
-          Advertisement
-        </div>
-      )}
+      <ins
+        ref={ref}
+        className="adsbygoogle block w-full"
+        style={{ display: "block", minHeight: reserveHeight }}
+        data-ad-client={ADSENSE_CLIENT}
+        data-ad-slot={slot}
+        data-ad-format={format}
+        data-full-width-responsive="true"
+      />
     </div>
   );
 }
