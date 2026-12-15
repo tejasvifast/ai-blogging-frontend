@@ -50,8 +50,8 @@ export default function AboutPage() {
 
         <h2>Who runs {SITE_NAME}</h2>
         <p>
-          {SITE_NAME} is an independent site run by Tejasvi Kumar, who sets the topics, edits the
-          site and answers reader email. It is not owned by or affiliated with any manufacturer or
+          {SITE_NAME} is an independent site run by Tejasvi Kumar, its founder and editor, who sets
+          the topics, edits the site and answers reader email. It is not owned by or affiliated with any manufacturer or
           retailer.
         </p>
 

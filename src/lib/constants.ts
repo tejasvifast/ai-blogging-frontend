@@ -29,7 +29,7 @@ export const SITE_URL = required(
   "http://localhost:3000",
 );
 
-export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? "YourBlog";
+export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? "TechSahi";
 export const SITE_DESCRIPTION =
   process.env.NEXT_PUBLIC_SITE_DESCRIPTION ??
   "Clear, practical guides to AI, software and gadgets — what's worth your time and money.";

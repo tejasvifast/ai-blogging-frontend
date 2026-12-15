@@ -20,7 +20,7 @@ export function Footer({ categories = [] }: { categories?: NavCategory[] }) {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold">Explore</h3>
+            <h2 className="font-sans text-sm font-semibold tracking-normal">Explore</h2>
             <ul className="mt-3 space-y-2 text-sm text-[var(--color-muted-foreground)]">
               <li>
                 <Link href="/blog" className="hover:text-[var(--color-foreground)]">
@@ -41,7 +41,7 @@ export function Footer({ categories = [] }: { categories?: NavCategory[] }) {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold">Company</h3>
+            <h2 className="font-sans text-sm font-semibold tracking-normal">Company</h2>
             <ul className="mt-3 space-y-2 text-sm text-[var(--color-muted-foreground)]">
               <li>
                 <Link href="/about" className="hover:text-[var(--color-foreground)]">
@@ -80,8 +80,8 @@ export function Footer({ categories = [] }: { categories?: NavCategory[] }) {
             <Link href="/rss.xml" className="hover:text-[var(--color-foreground)]">
               RSS
             </Link>
-            <Link href="/sitemap.xml" className="hover:text-[var(--color-foreground)]">
-              Sitemap
+            <Link href="/search" className="hover:text-[var(--color-foreground)]">
+              Search
             </Link>
           </div>
         </div>
