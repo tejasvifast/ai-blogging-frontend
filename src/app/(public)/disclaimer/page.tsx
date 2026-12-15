@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function DisclaimerPage() {
   return (
-    <ProsePage title="Disclaimer" updated="July 23, 2026">
+    <ProsePage title="Disclaimer" updated="December 15, 2026">
       <p>
         The information provided by {SITE_NAME} (the &ldquo;Site&rdquo;) is for general
         informational purposes only. All information is provided in good faith; however, we make no
@@ -20,11 +20,20 @@ export default function DisclaimerPage() {
         reliability, or completeness of any information on the Site.
       </p>
 
-      <h2>AI-assisted content</h2>
+      <h2>How articles are produced</h2>
       <p>
-        Some articles on the Site are drafted with the assistance of artificial intelligence and
-        then reviewed by our team. Despite this review, content may contain errors or become
-        outdated. Always verify critical information against primary sources.
+        Many articles are drafted with the help of AI writing tools, working from web research and
+        published sources that we link in each article. Automated checks stop drafts that lack
+        sources or contain unsupported claims from being published automatically. Even so, content
+        may contain errors or become outdated, so verify anything important against the linked
+        primary sources. Product comparisons are based on manufacturer specifications and published
+        reviews, not on our own hands-on testing, unless an article clearly says otherwise.
+      </p>
+
+      <h2>Corrections</h2>
+      <p>
+        If you spot a mistake, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We
+        review every report and correct confirmed errors.
       </p>
 
       <h2>No professional advice</h2>
@@ -40,11 +49,12 @@ export default function DisclaimerPage() {
         responsibility for the accuracy or reliability of information offered by third-party sites.
       </p>
 
-      <h2>Affiliate &amp; advertising disclosure</h2>
+      <h2>Store links, affiliate links and advertising</h2>
       <p>
-        The Site is supported by advertising and may contain affiliate links. We may earn a
-        commission on qualifying purchases at no additional cost to you. Advertisements are served
-        by third parties and do not constitute an endorsement.
+        Some articles link to online stores such as Amazon so you can check current prices. We do not
+        currently earn money from these links or show advertising. If we start using affiliate links
+        or showing ads, we will update this page and disclose affiliate links on the pages where they
+        appear. Our recommendations are not paid for by manufacturers or retailers.
       </p>
 
       <h2>Contact</h2>

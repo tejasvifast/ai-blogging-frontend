@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function TermsPage() {
   return (
-    <ProsePage title="Terms of Service" updated="July 23, 2026">
+    <ProsePage title="Terms of Service" updated="December 15, 2026">
       <p>
         These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of {SITE_NAME}{" "}
         (the &ldquo;Site&rdquo;). By using the Site, you agree to these Terms. If you do not agree,
@@ -39,16 +39,25 @@ export default function TermsPage() {
         royalty-free right to use them without obligation to you.
       </p>
 
-      <h2>Third-party content &amp; ads</h2>
+      <h2>Third-party links and advertising</h2>
       <p>
-        The Site displays third-party advertising and may link to third-party websites. We are not
-        responsible for the content, products, or practices of third parties.
+        Articles may link to third-party websites, including online stores. The Site does not
+        currently show advertising; if it does in future, ads will be provided by third parties and
+        clearly distinguishable from our content. We are not responsible for the content, products or
+        practices of third parties.
+      </p>
+
+      <h2>Accuracy of content</h2>
+      <p>
+        We research articles and link to our sources, but technology changes quickly and mistakes can
+        happen. Prices and specifications are approximate and may change. See our{" "}
+        <Link href="/disclaimer">Disclaimer</Link>, and please tell us about errors so we can correct
+        them.
       </p>
 
       <h2>Disclaimer of warranties</h2>
       <p>
-        The Site is provided &ldquo;as is&rdquo; without warranties of any kind. See our{" "}
-        <Link href="/disclaimer">Disclaimer</Link> for more detail.
+        The Site is provided &ldquo;as is&rdquo; without warranties of any kind.
       </p>
 
       <h2>Limitation of liability</h2>
