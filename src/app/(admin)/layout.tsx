@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AppProviders } from "@/components/shared/AppProviders";
 
 export const metadata: Metadata = {
   title: { default: "Admin", template: "%s · Admin" },
@@ -22,11 +23,13 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   return (
-    <div className="flex min-h-screen bg-[var(--color-background)]">
-      <AdminSidebar user={session.user} />
-      <div className="flex min-w-0 flex-1 flex-col md:pl-64">
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+    <AppProviders>
+      <div className="flex min-h-screen bg-[var(--color-background)]">
+        <AdminSidebar user={session.user} />
+        <div className="flex min-w-0 flex-1 flex-col md:pl-64">
+          <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+        </div>
       </div>
-    </div>
+    </AppProviders>
   );
 }

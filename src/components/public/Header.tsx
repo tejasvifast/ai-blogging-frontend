@@ -3,20 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { signOut } from "next-auth/react";
-import { LayoutDashboard, LogOut, Menu, Search, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { Container } from "./Container";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { useAuth } from "@/hooks/useAuth";
 import { SITE_NAME } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -45,8 +35,7 @@ export function Header({ categories = [] }: { categories?: NavCategory[] }) {
     { label: "About", href: "/about" },
   ];
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-background)]/80 backdrop-blur-md">
@@ -81,7 +70,6 @@ export function Header({ categories = [] }: { categories?: NavCategory[] }) {
               </Link>
             </Button>
             <ThemeToggle />
-            <UserMenu />
             <Button
               variant="ghost"
               size="icon"
@@ -124,56 +112,5 @@ export function Header({ categories = [] }: { categories?: NavCategory[] }) {
         </div>
       )}
     </header>
-  );
-}
-
-function UserMenu() {
-  const { isAuthenticated, isLoading, user } = useAuth();
-
-  // Readers never sign in; staff use /login directly, so show nothing until a
-  // signed-in session exists.
-  if (isLoading || !isAuthenticated) return null;
-
-  const initial = user?.name?.[0]?.toUpperCase() ?? "U";
-
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          className="ml-1 flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-[var(--color-primary)] text-sm font-semibold text-[var(--color-primary-foreground)]"
-          aria-label="Account menu"
-        >
-          {user?.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={user.image} alt="" className="h-full w-full object-cover" />
-          ) : (
-            initial
-          )}
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel className="flex flex-col">
-          <span className="truncate">{user?.name}</span>
-          <span className="truncate text-xs font-normal text-[var(--color-muted-foreground)]">
-            {user?.email}
-          </span>
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link href="/admin/dashboard">
-            <LayoutDashboard />
-            Dashboard
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem
-          onClick={() => signOut({ callbackUrl: "/" })}
-          className="text-red-500 focus:text-red-500"
-        >
-          <LogOut />
-          Sign out
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
   );
 }
