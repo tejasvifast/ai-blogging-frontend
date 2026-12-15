@@ -5,13 +5,23 @@ import { Eye } from "lucide-react";
 import { postsApi } from "@/lib/api/posts";
 import { formatViews } from "@/lib/format";
 
-/** Eye icon + compact view count. Server-safe; used on cards and the hero. */
-export function Views({ views }: { views: number }) {
+/** Counts below this aren't shown ("3 views" reads as a deserted site). */
+export const MIN_VISIBLE_VIEWS = 10;
+
+/**
+ * Eye icon + compact view count. Server-safe; used on cards and the hero.
+ * Renders nothing for small counts; `separator` adds a leading "·" when shown.
+ */
+export function Views({ views, separator = false }: { views: number; separator?: boolean }) {
+  if (views < MIN_VISIBLE_VIEWS) return null;
   return (
-    <span className="inline-flex items-center gap-1" aria-label={`${views} views`}>
-      <Eye className="h-4 w-4" aria-hidden />
-      {formatViews(views)}
-    </span>
+    <>
+      {separator && <span aria-hidden>·</span>}
+      <span className="inline-flex items-center gap-1" aria-label={`${views} views`}>
+        <Eye className="h-4 w-4" aria-hidden />
+        {formatViews(views)}
+      </span>
+    </>
   );
 }
 
@@ -38,5 +48,5 @@ export function ViewCount({ slug, initial }: { slug: string; initial: number }) 
       .catch(() => {});
   }, [slug]);
 
-  return <Views views={views} />;
+  return <Views views={views} separator />;
 }

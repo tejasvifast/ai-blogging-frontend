@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
@@ -29,6 +29,15 @@ export function Header({ categories = [] }: { categories?: NavCategory[] }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Close the mobile menu on navigation and on Escape.
+  useEffect(() => setMobileOpen(false), [pathname]);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "Blog", href: "/blog" },
@@ -47,7 +56,7 @@ export function Header({ categories = [] }: { categories?: NavCategory[] }) {
             <Link href="/" className="font-serif text-xl font-bold tracking-tight">
               {SITE_NAME}
             </Link>
-            <nav className="hidden items-center gap-6 md:flex">
+            <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -77,7 +86,9 @@ export function Header({ categories = [] }: { categories?: NavCategory[] }) {
               variant="ghost"
               size="icon"
               className="md:hidden"
-              aria-label="Menu"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav"
               onClick={() => setMobileOpen((v) => !v)}
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -87,9 +98,12 @@ export function Header({ categories = [] }: { categories?: NavCategory[] }) {
       </Container>
 
       {mobileOpen && (
-        <div className="border-t border-[var(--color-border)] bg-[var(--color-background)] md:hidden">
+        <div
+          id="mobile-nav"
+          className="border-t border-[var(--color-border)] bg-[var(--color-background)] md:hidden"
+        >
           <Container>
-            <nav className="flex flex-col py-2">
+            <nav aria-label="Main" className="flex flex-col py-2">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -116,17 +130,9 @@ export function Header({ categories = [] }: { categories?: NavCategory[] }) {
 function UserMenu() {
   const { isAuthenticated, isLoading, user } = useAuth();
 
-  if (isLoading) {
-    return <div className="h-9 w-9 animate-pulse rounded-full bg-[var(--color-muted)]" />;
-  }
-
-  if (!isAuthenticated) {
-    return (
-      <Button asChild size="sm" className="ml-1">
-        <Link href="/login">Sign in</Link>
-      </Button>
-    );
-  }
+  // Readers never sign in; staff use /login directly, so show nothing until a
+  // signed-in session exists.
+  if (isLoading || !isAuthenticated) return null;
 
   const initial = user?.name?.[0]?.toUpperCase() ?? "U";
 

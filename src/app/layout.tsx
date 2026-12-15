@@ -25,10 +25,12 @@ const sourceSerif = Source_Serif_4({
   axes: ["opsz"],
   display: "swap",
 });
+// Code blocks only: don't preload it on every page.
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {

@@ -24,7 +24,19 @@ import type { Post } from "@/types";
 
 export const revalidate = 3600;
 
+// Build post pages on first request, then serve them from the ISR cache.
+// Without this, Next renders every post request dynamically (no caching).
+export async function generateStaticParams(): Promise<Params[]> {
+  return [];
+}
+
 type Params = { slug: string };
+
+/** Show an "Updated" date only for real edits made at least a day after publishing. */
+function wasUpdated(post: Post): boolean {
+  const published = Date.parse(postDate(post));
+  return Date.parse(post.updatedAt) - published > 24 * 60 * 60 * 1000;
+}
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
@@ -115,9 +127,16 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                   </span>
                   <span aria-hidden>·</span>
                   <time dateTime={postDate(post)}>{formatDate(postDate(post))}</time>
+                  {wasUpdated(post) && (
+                    <>
+                      <span aria-hidden>·</span>
+                      <span>
+                        Updated <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
+                      </span>
+                    </>
+                  )}
                   <span aria-hidden>·</span>
                   <span>{readingTimeLabel(post)}</span>
-                  <span aria-hidden>·</span>
                   <ViewCount slug={post.slug} initial={post.views} />
                 </div>
               </header>
@@ -140,6 +159,14 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                 )}
               </figure>
 
+              {toc.length > 2 && (
+                <details className="mb-8 rounded-lg border border-[var(--color-border)] p-4 lg:hidden">
+                  <summary className="cursor-pointer font-medium">On this page</summary>
+                  <div className="mt-3">
+                    <TableOfContents items={toc} />
+                  </div>
+                </details>
+              )}
               <MarkdownContent content={post.content} />
 
               {post.tags.length > 0 && (
