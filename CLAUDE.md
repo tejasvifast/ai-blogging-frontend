@@ -111,6 +111,12 @@ Update it when you finish a significant piece of work.
 - Post pages show `coverImageCredit` under the cover (Unsplash license).
 - `lib/api/server.ts` sends `x-internal-key` (= `REVALIDATE_SECRET`) so the backend skips its
   per-IP rate limit for SSR.
+- SEO routes in `src/app/`: `api/og` (1200×630 share image; `ogImageUrl()` in `lib/seo.ts`), `icon`,
+  `apple-icon`, `manifest.ts`, `rss.xml` (proxies the backend feed) and `indexnow-key.txt` (serves
+  `INDEXNOW_KEY`, which must match the backend's). Page metadata builders include `RSS_ALTERNATE` because a
+  page-level `alternates` replaces the root layout's.
+- Post views: `ViewCount` pings `POST /posts/:slug/view` once per session; cards show the cached count.
+- Don't run `next build` while `npm run dev` is running here — both use `.next` and dev breaks.
 
 ## Working rules (learned the hard way)
 - **Repo is public — never commit `.env.local`, keys, or raw Claude transcripts.**
