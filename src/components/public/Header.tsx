@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
+import { AccountButton } from "./AccountButton";
 import { Container } from "./Container";
 import { SITE_NAME } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -70,6 +71,7 @@ export function Header({ categories = [] }: { categories?: NavCategory[] }) {
               </Link>
             </Button>
             <ThemeToggle />
+            <AccountButton />
             <Button
               variant="ghost"
               size="icon"

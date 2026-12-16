@@ -34,7 +34,14 @@ function countParagraphs(md: string): number {
  * Security: raw HTML is rendered via rehype-raw. Content is trusted because the
  * backend sanitizes it (isomorphic-dompurify) before storage.
  */
-export function MarkdownContent({ content }: { content: string }) {
+export function MarkdownContent({
+  content,
+  ads = true,
+}: {
+  content: string;
+  /** False for articles flagged by the editorial review: no ads on pages under correction. */
+  ads?: boolean;
+}) {
   // The page already renders the post title as its only <h1>.
   const body = content.replace(/^\s*#[ \t]+[^\n]*(?:\n+|$)/, "");
   const total = countParagraphs(body);
@@ -60,7 +67,7 @@ export function MarkdownContent({ content }: { content: string }) {
       return (
         <>
           <p {...rest} />
-          {showAd && <AdSlot slot="in-article" reserveHeight={280} className="not-prose my-8" />}
+          {ads && showAd && <AdSlot slot="in-article" reserveHeight={280} className="not-prose my-8" />}
         </>
       );
     },

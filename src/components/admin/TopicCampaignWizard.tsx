@@ -109,13 +109,14 @@ const STATUS_STYLES: Record<CampaignStatus | CampaignItemStatus, string> = {
   FAILED: "bg-red-500/10 text-red-600",
   PENDING: "bg-[var(--color-muted)] text-[var(--color-muted-foreground)]",
   GENERATING: "bg-blue-500/10 text-blue-600",
+  AWAITING_APPROVAL: "bg-amber-500/10 text-amber-600",
   PUBLISHED: "bg-green-500/10 text-green-600",
 };
 
 function StatusPill({ status }: { status: CampaignStatus | CampaignItemStatus }) {
   return (
     <span className={cn("rounded-full px-2 py-0.5 text-xs font-medium", STATUS_STYLES[status])}>
-      {status.charAt(0) + status.slice(1).toLowerCase()}
+      {(status.charAt(0) + status.slice(1).toLowerCase()).replace(/_/g, " ")}
     </span>
   );
 }

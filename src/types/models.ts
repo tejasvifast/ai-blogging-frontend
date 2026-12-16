@@ -6,6 +6,8 @@
 export type Role = "ADMIN" | "EDITOR";
 export type Provider = "CREDENTIALS" | "GOOGLE";
 export type PostStatus = "DRAFT" | "SCHEDULED" | "PUBLISHED" | "ARCHIVED";
+/** Editorial review (TECHSAHI_QUALITY_STANDARDS.md §2). Only PASS may go live. */
+export type ReviewStatus = "PASS" | "NEEDS_REVISION" | "FAIL";
 
 /** ISO-8601 timestamp string (dates serialize as strings over JSON). */
 export type ISODateString = string;
@@ -77,6 +79,8 @@ export interface Post {
   scheduledFor: ISODateString | null;
   createdAt: ISODateString;
   updatedAt: ISODateString;
+  /** Latest editorial review; null for posts never reviewed (e.g. hand-written). */
+  reviewStatus?: ReviewStatus | null;
   // Relations (always included by the API):
   author: PublicAuthor;
   category: Category;
@@ -132,7 +136,13 @@ export type CampaignStatus =
   "RESEARCHING" | "READY" | "SCHEDULED" | "COMPLETED" | "CANCELLED" | "FAILED";
 export type ResearchMode = "WEB_SEARCH" | "GOOGLE_TRENDS" | "MANUAL";
 export type CampaignItemStatus =
-  "PENDING" | "GENERATING" | "SCHEDULED" | "PUBLISHED" | "FAILED" | "CANCELLED";
+  | "PENDING"
+  | "GENERATING"
+  | "AWAITING_APPROVAL"
+  | "SCHEDULED"
+  | "PUBLISHED"
+  | "FAILED"
+  | "CANCELLED";
 
 export interface CampaignSource {
   title?: string;
@@ -241,4 +251,38 @@ export interface AudienceInsights {
     position: number;
   }>;
   hasData: boolean;
+}
+
+// ─── Editorial review ───────────────────────────────────────────────────
+export type ClaimVerdict = "verified" | "not_found" | "unverifiable" | "unsourced" | "dead_link";
+
+export interface ReviewClaim {
+  text: string;
+  urls: string[];
+  verdict: ClaimVerdict;
+  missing: string[];
+}
+
+export interface ArticleReview {
+  id: string;
+  postId: string;
+  status: ReviewStatus;
+  /** "gate" (automated), "recheck" (post-publication check) or "editor:<userId>". */
+  decidedBy: string;
+  reasons: string[];
+  claims: {
+    summary?: Record<string, number>;
+    claims?: ReviewClaim[];
+    flagged?: ReviewClaim[];
+    unattributedBenchmarks?: string[];
+    factCheck?: Array<{ claim: string; verdict: "supported" | "unsupported" | "overstated"; why: string }> | null;
+  } | null;
+  research: {
+    available: boolean;
+    brief?: { objective: string; searchIntent: string; originalValue: string } | null;
+    sources?: Array<{ title: string; url: string; publisher?: string; publishedAt?: string }>;
+    gaps?: string[];
+  } | null;
+  note: string | null;
+  createdAt: ISODateString;
 }

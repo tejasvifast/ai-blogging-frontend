@@ -47,6 +47,11 @@ export function DashboardClient() {
   const published = useAdminPosts({ page: 1, limit: 1, status: "PUBLISHED" });
   const drafts = useAdminPosts({ page: 1, limit: 1, status: "DRAFT" });
   const scheduled = useAdminPosts({ page: 1, limit: 1, status: "SCHEDULED" });
+  // Editorial review queue: AI articles wait for approval; re-checks flag live ones.
+  const awaiting = useAdminPosts({ page: 1, limit: 1, status: "DRAFT", review: "PASS" });
+  const needsRevision = useAdminPosts({ page: 1, limit: 1, review: "NEEDS_REVISION" });
+  const awaitingCount = awaiting.data?.meta?.total ?? 0;
+  const needsCount = needsRevision.data?.meta?.total ?? 0;
   const ga = useGaOverview("7d");
   const visitors7d = ga.data?.configured ? ga.data.totals.activeUsers.toLocaleString() : "—";
   const logs = useGenerationLogs({ page: 1, limit: 100 });
@@ -81,6 +86,18 @@ export function DashboardClient() {
           </Button>
         }
       />
+
+      {(awaitingCount > 0 || needsCount > 0) && (
+        <Link
+          href="/admin/posts"
+          className="mb-4 block rounded-lg border border-amber-500/40 bg-amber-500/5 p-4 text-sm hover:bg-amber-500/10"
+        >
+          <span className="font-medium">Editorial review:</span> {awaitingCount} article
+          {awaitingCount === 1 ? "" : "s"} awaiting your approval · {needsCount} need
+          {needsCount === 1 ? "s" : ""} revision. Open Posts and filter by &ldquo;Awaiting approval&rdquo; or
+          &ldquo;Needs revision&rdquo;.
+        </Link>
+      )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Total posts" value={totalPosts} icon={FileText} loading={all.isLoading} />

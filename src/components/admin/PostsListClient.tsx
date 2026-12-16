@@ -17,7 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { StatusBadge } from "./StatusBadge";
+import { ReviewBadge, StatusBadge } from "./StatusBadge";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { AdminPageHeader } from "./AdminPageHeader";
 import { useAdminPosts, useDeletePost, usePublishPost } from "@/hooks/usePosts";
@@ -26,24 +26,37 @@ import { ApiError } from "@/lib/api/errors";
 import type { Post, PostStatus } from "@/types";
 
 const PAGE_SIZE = 15;
-const STATUS_OPTIONS: (PostStatus | "ALL")[] = [
-  "ALL",
-  "PUBLISHED",
-  "DRAFT",
-  "SCHEDULED",
-  "ARCHIVED",
+type Filter = PostStatus | "ALL" | "AWAITING_APPROVAL" | "NEEDS_REVISION" | "FAIL";
+
+const STATUS_OPTIONS: Array<{ value: Filter; label: string }> = [
+  { value: "ALL", label: "All statuses" },
+  { value: "AWAITING_APPROVAL", label: "Awaiting approval" },
+  { value: "NEEDS_REVISION", label: "Needs revision" },
+  { value: "FAIL", label: "Review failed" },
+  { value: "PUBLISHED", label: "Published" },
+  { value: "DRAFT", label: "Draft" },
+  { value: "SCHEDULED", label: "Scheduled" },
+  { value: "ARCHIVED", label: "Archived" },
 ];
+
+/** List query for a filter: review filters combine post status with the review status. */
+function filterParams(f: Filter) {
+  if (f === "ALL") return {};
+  if (f === "AWAITING_APPROVAL") return { status: "DRAFT" as const, review: "PASS" as const };
+  if (f === "NEEDS_REVISION" || f === "FAIL") return { review: f };
+  return { status: f };
+}
 
 export function PostsListClient() {
   const [page, setPage] = useState(1);
-  const [status, setStatus] = useState<PostStatus | "ALL">("ALL");
+  const [status, setStatus] = useState<Filter>("ALL");
   const [searchInput, setSearchInput] = useState("");
   const search = useDebounce(searchInput, 350);
 
   const { data, isLoading, isError, error } = useAdminPosts({
     page,
     limit: PAGE_SIZE,
-    ...(status !== "ALL" ? { status } : {}),
+    ...filterParams(status),
     ...(search ? { search } : {}),
   });
 
@@ -106,13 +119,13 @@ export function PostsListClient() {
           className="sm:w-48"
           value={status}
           onChange={(e) => {
-            setStatus(e.target.value as PostStatus | "ALL");
+            setStatus(e.target.value as Filter);
             setPage(1);
           }}
         >
-          {STATUS_OPTIONS.map((s) => (
-            <option key={s} value={s}>
-              {s === "ALL" ? "All statuses" : s.charAt(0) + s.slice(1).toLowerCase()}
+          {STATUS_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
             </option>
           ))}
         </Select>
@@ -160,7 +173,10 @@ export function PostsListClient() {
                     </div>
                   </TableCell>
                   <TableCell>
-                    <StatusBadge status={post.status} />
+                    <div className="flex flex-col items-start gap-1">
+                      <StatusBadge status={post.status} />
+                      <ReviewBadge status={post.reviewStatus} />
+                    </div>
                   </TableCell>
                   <TableCell className="hidden md:table-cell">{post.category?.name ?? "—"}</TableCell>
                   <TableCell className="hidden lg:table-cell">{post.views}</TableCell>

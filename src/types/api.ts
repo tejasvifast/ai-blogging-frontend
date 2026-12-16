@@ -2,7 +2,7 @@
  * API envelope + request DTOs — mirror `../ai-blogging-backend/src/utils/apiResponse.ts`
  * and the module validators.
  */
-import type { AiProvider, PostStatus, ResearchMode } from "./models";
+import type { AiProvider, PostStatus, ResearchMode, ReviewStatus } from "./models";
 
 /** Pagination block returned in the sibling `meta` of list responses. */
 export interface PaginationMeta {
@@ -62,6 +62,7 @@ export interface PostListParams {
 
 export interface AdminPostListParams extends PostListParams {
   status?: PostStatus;
+  review?: ReviewStatus;
 }
 
 // ─── Post write DTOs (createPostSchema / updatePostSchema) ───────────────

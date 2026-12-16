@@ -84,3 +84,29 @@ export function useDeletePost() {
     onSuccess: () => qc.invalidateQueries({ queryKey: queryKeys.posts.all }),
   });
 }
+
+// ── Editorial review ──
+export function usePostReviews(id: string, enabled = true) {
+  return useQuery({
+    queryKey: queryKeys.posts.reviews(id),
+    queryFn: () => postsApi.reviews(id),
+    enabled: enabled && Boolean(id),
+  });
+}
+
+export function useRerunReview() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => postsApi.rerunReview(id),
+    onSuccess: () => qc.invalidateQueries({ queryKey: queryKeys.posts.all }),
+  });
+}
+
+export function useApprovePost() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, note }: { id: string; note?: string }) =>
+      postsApi.approve(id, note ? { note } : undefined),
+    onSuccess: () => qc.invalidateQueries({ queryKey: queryKeys.posts.all }),
+  });
+}

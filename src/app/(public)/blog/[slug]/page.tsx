@@ -167,7 +167,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                   </div>
                 </details>
               )}
-              <MarkdownContent content={post.content} />
+              {/* Pages flagged by the editorial review don't carry ads until corrected. */}
+              <MarkdownContent content={post.content} ads={post.reviewStatus !== "FAIL"} />
 
               {post.tags.length > 0 && (
                 <div className="mt-10 flex flex-wrap gap-2">
@@ -198,7 +199,9 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         </Container>
 
         <Container className="mt-16">
-          <AdSlot slot="before-related" reserveHeight={280} className="mb-16" />
+          {post.reviewStatus !== "FAIL" && (
+            <AdSlot slot="before-related" reserveHeight={280} className="mb-16" />
+          )}
           <RelatedPosts posts={related} />
           <LatestPosts posts={latest} />
         </Container>

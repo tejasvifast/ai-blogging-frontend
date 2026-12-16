@@ -23,6 +23,13 @@ Guide for working in this repo. Keep it current when architecture changes.
 - Satisfy the search intent fully.
 - Review the final article before publishing. The pipeline's gate never auto-publishes a failing draft.
 
+**Pre-writing rule (mandatory):**
+- **Research first.** Don't start writing. Research the topic in authoritative sources; verify facts, statistics, technical explanations, dates, prices and specs; prepare a research brief; verify that sources are authentic.
+- **Separate audit.** After writing, run a separate factual audit. Remove any claim that can't be verified, or disclose the uncertainty.
+- **Never publish** an article with fabricated references, unsupported statistics or major factual errors.
+- **Priority:** accuracy and research quality always come before SEO, length and publishing frequency.
+- **After publishing:** follow the post-publication accuracy policy (standards §7). Correct mistakes, keep the record, and keep "Updated" honest.
+
 **Website changes:**
 - Evaluate the impact on the quality baseline.
 - Keep branding and UX consistent and avoid unnecessary dependencies.

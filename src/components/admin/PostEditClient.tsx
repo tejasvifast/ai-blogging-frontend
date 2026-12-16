@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { AdminPageHeader } from "./AdminPageHeader";
 import { PostForm } from "./PostForm";
+import { ReviewPanel } from "./ReviewPanel";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { useAdminPost } from "@/hooks/usePosts";
@@ -39,6 +40,7 @@ export function PostEditClient({ id }: { id: string }) {
   return (
     <div>
       <AdminPageHeader title="Edit Post" description={post.title} />
+      <ReviewPanel post={post} />
       <PostForm post={post} />
     </div>
   );

@@ -2,6 +2,7 @@ import { apiClient, unwrap, unwrapList } from "./client";
 import type {
   AdminPostListParams,
   ApiSuccess,
+  ArticleReview,
   CreatePostInput,
   Post,
   PostListParams,
@@ -42,6 +43,22 @@ export const postsApi = {
 
   publish: (id: string) =>
     unwrap<Post>(apiClient.post<ApiSuccess<Post>>(`/admin/posts/${id}/publish`)),
+
+  /** Approve & publish (or schedule for its proposed slot). Admins may override with a note. */
+  approve: (id: string, override?: { note: string }) =>
+    unwrap<Post>(
+      apiClient.post<ApiSuccess<Post>>(
+        `/admin/posts/${id}/approve`,
+        override ? { override: true, note: override.note } : {},
+      ),
+    ),
+
+  /** Re-run the editorial review on the current content. */
+  rerunReview: (id: string) =>
+    unwrap<ArticleReview>(apiClient.post<ApiSuccess<ArticleReview>>(`/admin/posts/${id}/review`)),
+
+  reviews: (id: string) =>
+    unwrap<ArticleReview[]>(apiClient.get<ApiSuccess<ArticleReview[]>>(`/admin/posts/${id}/reviews`)),
 
   remove: (id: string) => apiClient.delete(`/admin/posts/${id}`).then(() => undefined),
 };

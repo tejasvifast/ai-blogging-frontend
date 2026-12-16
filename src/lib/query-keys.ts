@@ -13,6 +13,7 @@ export const queryKeys = {
     adminList: (params?: AdminPostListParams) => ["posts", "admin", params ?? {}] as const,
     bySlug: (slug: string) => ["posts", "slug", slug] as const,
     byId: (id: string) => ["posts", "id", id] as const,
+    reviews: (id: string) => ["posts", "reviews", id] as const,
   },
   categories: {
     all: ["categories"] as const,
