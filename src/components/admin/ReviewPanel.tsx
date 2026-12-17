@@ -56,7 +56,12 @@ export function ReviewPanel({ post }: { post: Post }) {
     <Card className="mb-6">
       <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
         <CardTitle className="flex items-center gap-2 text-base">
-          Editorial review <ReviewBadge status={post.reviewStatus} />
+          Editorial review{" "}
+          {post.reviewStatus ? (
+            <ReviewBadge status={post.reviewStatus} />
+          ) : (
+            <span className="rounded-full bg-slate-500/15 px-2.5 py-0.5 text-xs font-medium">not reviewed</span>
+          )}
         </CardTitle>
         <div className="flex flex-wrap gap-2">
           <Button
@@ -71,7 +76,7 @@ export function ReviewPanel({ post }: { post: Post }) {
             }
           >
             <RefreshCw className={rerun.isPending ? "animate-spin" : ""} />
-            {rerun.isPending ? "Reviewing… (checks every source)" : "Re-run review"}
+            {rerun.isPending ? "Reviewing… (checks every source)" : "Run review (uses API credit)"}
           </Button>
           {!live && (
             <Button
