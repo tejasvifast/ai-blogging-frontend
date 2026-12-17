@@ -45,7 +45,7 @@ export function AiGenerateClient() {
   const logs = useGenerationLogs({ page: 1, limit: 20 });
 
   const form = useForm<GenForm>({
-    defaultValues: { topic: "", categoryId: "", provider: "anthropic", contentModel: "", autoPublish: false },
+    defaultValues: { topic: "", categoryId: "", provider: "local", contentModel: "", autoPublish: false },
   });
   const autoPublish = form.watch("autoPublish");
 
@@ -135,8 +135,9 @@ export function AiGenerateClient() {
                 <div className="space-y-1.5">
                   <Label htmlFor="provider">Provider</Label>
                   <Select id="provider" {...form.register("provider")}>
-                    <option value="anthropic">Anthropic</option>
-                    <option value="openai">OpenAI</option>
+                    <option value="local">Local model (free, on our server)</option>
+                    <option value="anthropic">Anthropic (paid API credit)</option>
+                    <option value="openai">OpenAI (paid API credit)</option>
                   </Select>
                 </div>
                 <div className="space-y-1.5">

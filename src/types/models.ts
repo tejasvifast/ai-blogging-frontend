@@ -112,7 +112,8 @@ export interface CronJobConfig {
   autoPublish?: boolean;
 }
 
-export type AiProvider = "anthropic" | "openai";
+/** "local" = free open-weight model on the TechSahi server (Ollama). */
+export type AiProvider = "local" | "anthropic" | "openai";
 
 export interface GenerationLog {
   id: string;
