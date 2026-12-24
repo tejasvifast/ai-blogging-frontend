@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import {
+  Activity,
   LayoutDashboard,
   FileText,
   FolderTree,
@@ -37,6 +38,7 @@ const NAV: NavItem[] = [
   { href: "/admin/categories", label: "Categories & Tags", icon: FolderTree },
   { href: "/admin/ai-generate", label: "AI Generate", icon: Sparkles },
   { href: "/admin/scheduler", label: "Scheduler", icon: CalendarClock, adminOnly: true },
+  { href: "/admin/activity", label: "Server activity", icon: Activity, adminOnly: true },
   { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];

@@ -185,3 +185,80 @@ export interface NewsletterSubscribeResponse {
   message: string;
   status: string; // 'verified' if already subscribed, else pending
 }
+
+// ─── Server activity (admin) ─────────────────────────────────────────────
+/** A section the backend couldn't read comes back as { error } (the rest still render). */
+export type ActivitySection<T> = T | { error: string };
+
+export interface ActivityJob {
+  id?: string;
+  name: string;
+  startedAt?: string | null;
+  elapsedSeconds?: number | null;
+}
+
+export interface ActivityFinishedJob {
+  id?: string;
+  name: string;
+  state: "completed" | "failed";
+  finishedAt: string | null;
+  durationSeconds: number | null;
+  result: string | null;
+}
+
+export interface ActivityQueue {
+  counts: Record<string, number>;
+  active: ActivityJob[];
+  recent: ActivityFinishedJob[];
+}
+
+export interface ActivityTopic {
+  id: string;
+  title: string;
+  /** SELECTED = in progress, WRITTEN = passed, HELD = draft that didn't pass, FAILED = not written. */
+  status: string;
+  note: string | null;
+  postId: string | null;
+  createdAt: string;
+}
+
+export interface LogLine {
+  time: string;
+  level: string;
+  message: string;
+  details: string | null;
+}
+
+export interface ServerActivity {
+  generatedAt: string;
+  services: ActivitySection<{
+    api: { ok: boolean; uptimeSeconds: number };
+    database: { ok: boolean };
+    redis: { ok: boolean };
+    localModel: { ok: boolean; loaded: Array<{ name: string; sizeGb: number | null; unloadsAt: string | null }> };
+  }>;
+  settings: {
+    writer: string;
+    writerModel: string;
+    localModels: string[];
+    dailyArticles: number;
+    autoPublish: boolean;
+    autoReview: boolean;
+    webResearch: boolean;
+  };
+  jobs: ActivitySection<{
+    scheduler: ActivityQueue;
+    generation: ActivityQueue;
+    schedules: Array<{ id: string; name: string; pattern: string | null; timezone: string | null; nextRunAt: string | null }>;
+  }>;
+  today: ActivitySection<{ day: string; target: number; passed: number; topics: ActivityTopic[] }>;
+  publishing: ActivitySection<{
+    scheduled: Array<{ id: string; title: string; slug: string; scheduledFor: string | null; reviewStatus: string | null }>;
+    publishedToday: Array<{ id: string; title: string; slug: string; publishedAt: string | null; isAIGenerated: boolean }>;
+  }>;
+  recent: ActivitySection<{
+    reviews: Array<{ id: string; status: string; decidedBy: string; reasons: string[]; createdAt: string; post: { id: string; title: string } | null }>;
+    generations: Array<{ id: string; status: string; provider: string; model: string; durationMs: number | null; cost: number | null; error: string | null; postId: string | null; createdAt: string }>;
+  }>;
+  log: ActivitySection<LogLine[] | null>;
+}

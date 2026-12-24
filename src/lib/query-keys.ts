@@ -31,6 +31,9 @@ export const queryKeys = {
     all: ["campaigns"] as const,
     byId: (id: string) => ["campaigns", id] as const,
   },
+  activity: {
+    all: ["activity"] as const,
+  },
   scheduler: {
     all: ["scheduler", "cron-jobs"] as const,
     byId: (id: string) => ["scheduler", "cron-jobs", id] as const,
