@@ -56,6 +56,7 @@ const TOPIC_STATUS: Record<string, { label: string; className: string }> = {
   WRITTEN: { label: "passed", className: "bg-green-500/15 text-green-600 dark:text-green-400" },
   HELD: { label: "held as draft", className: "bg-amber-500/15 text-amber-600 dark:text-amber-400" },
   FAILED: { label: "not written", className: "bg-red-500/15 text-red-600 dark:text-red-400" },
+  INTERRUPTED: { label: "interrupted", className: "bg-slate-500/15 text-slate-600 dark:text-slate-300" },
 };
 const OK_STYLE = "bg-green-500/15 text-green-600 dark:text-green-400";
 const WARN_STYLE = "bg-amber-500/15 text-amber-600 dark:text-amber-400";

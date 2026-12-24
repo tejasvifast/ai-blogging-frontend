@@ -215,7 +215,8 @@ export interface ActivityQueue {
 export interface ActivityTopic {
   id: string;
   title: string;
-  /** SELECTED = in progress, WRITTEN = passed, HELD = draft that didn't pass, FAILED = not written. */
+  /** SELECTED = in progress, WRITTEN = passed, HELD = draft that didn't pass, FAILED = not written,
+   *  INTERRUPTED = a stopped run left it unfinished (tried again later). */
   status: string;
   note: string | null;
   postId: string | null;
